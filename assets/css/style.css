@@ -464,6 +464,173 @@ main {
   color: var(--muted);
 }
 
+/* ---------- 글 안 이미지 ---------- */
+.post-content figure {
+  margin: 1.6em 0;
+}
+
+.post-content figure.post-hero {
+  margin: 0 0 1.5em;
+}
+
+.post-content figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.post-content figure.post-card-news img {
+  max-width: 520px;
+  margin-inline: auto;
+}
+
+.post-content figcaption {
+  margin-top: 8px;
+  font-size: 0.86rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ---------- 전화 상담 CTA ---------- */
+.post-content .cta-banner {
+  margin: 2.2em 0;
+  padding: clamp(20px, 4.5vw, 30px);
+  border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
+  background:
+    radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--accent) 16%, transparent) 0%, transparent 58%),
+    var(--accent-soft);
+  text-align: center;
+}
+
+.post-content .cta-banner > * {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.post-content .cta-kicker {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--border));
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+
+.post-content .cta-title {
+  margin: 0 0 8px;
+  font-size: clamp(1.18rem, 4.6vw, 1.45rem);
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+.post-content .cta-sub {
+  margin: 0 0 18px;
+  font-size: 0.95rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.post-content .cta-options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin: 14px 0 18px;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.post-content .cta-options li {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.post-content .cta-option strong {
+  display: block;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.post-content .cta-option span {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.post-content .cta-actions {
+  margin: 0 0 10px;
+}
+
+.post-content a.cta-call {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 64px;
+  padding: 14px 24px;
+  border-radius: 16px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 32%, transparent);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.post-content a.cta-call:hover {
+  text-decoration: none;
+  filter: brightness(1.08);
+}
+
+.post-content a.cta-call:active {
+  transform: translateY(1px) scale(0.99);
+  filter: brightness(0.96);
+}
+
+.cta-call-label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  opacity: 0.92;
+  line-height: 1.4;
+}
+
+.cta-call-number {
+  font-size: clamp(1.5rem, 6.4vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.post-content .cta-note {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+@media (min-width: 560px) {
+  .post-content .cta-options {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
   padding-block: 26px;
@@ -507,5 +674,9 @@ main {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .post-content a.cta-call {
+    transition: none;
   }
 }

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" role="img" aria-label="전기 조공 첫 출근 준비물 요약 카드">
+  <title>전기 조공 첫 출근 준비물 5가지</title>
+  <rect width="1080" height="1350" fill="#f4f7fb"/>
+  <circle cx="1040" cy="80" r="170" fill="#e4f2f8"/>
+  <circle cx="905" cy="236" r="26" fill="#f5b700"/>
+
+  <rect x="72" y="64" width="372" height="54" rx="27" fill="#0b5d7a"/>
+  <text x="258" y="101" text-anchor="middle" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="26" font-weight="700" fill="#ffffff">세계로전기인력 · 현장 노트</text>
+
+  <text x="72" y="214" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="78" font-weight="800" letter-spacing="-2" fill="#1b2330">전기 조공 첫 출근,</text>
+  <text x="72" y="306" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="78" font-weight="800" letter-spacing="-2" fill="#0b5d7a">이것만 챙기세요</text>
+  <text x="72" y="364" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="28" font-weight="500" fill="#5a6575">현장 입구에서 되돌아가지 않도록, 전날까지 확인할 5가지</text>
+
+  <!-- item 1 -->
+  <rect x="72" y="404" width="936" height="126" rx="24" fill="#ffffff" stroke="#dfe6ee" stroke-width="2"/>
+  <circle cx="140" cy="467" r="32" fill="#e4f2f8"/>
+  <text x="140" y="479" text-anchor="middle" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="34" font-weight="800" fill="#0b5d7a">1</text>
+  <text x="204" y="458" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="40" font-weight="800" fill="#1b2330">기초안전보건교육 이수증</text>
+  <text x="204" y="502" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="27" font-weight="500" fill="#5a6575">건설업 일용근로자 필수 · 4시간 · 사업주 비용 부담</text>
+
+  <!-- item 2 -->
+  <rect x="72" y="550" width="936" height="126" rx="24" fill="#ffffff" stroke="#dfe6ee" stroke-width="2"/>
+  <circle cx="140" cy="613" r="32" fill="#e4f2f8"/>
+  <text x="140" y="625" text-anchor="middle" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="34" font-weight="800" fill="#0b5d7a">2</text>
+  <text x="204" y="604" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="40" font-weight="800" fill="#1b2330">신분증 · 통장 사본</text>
+  <text x="204" y="648" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="27" font-weight="500" fill="#5a6575">안내받은 담당자와 공식 경로로만 제출</text>
+
+  <!-- item 3 -->
+  <rect x="72" y="696" width="936" height="126" rx="24" fill="#ffffff" stroke="#dfe6ee" stroke-width="2"/>
+  <circle cx="140" cy="759" r="32" fill="#e4f2f8"/>
+  <text x="140" y="771" text-anchor="middle" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="34" font-weight="800" fill="#0b5d7a">3</text>
+  <text x="204" y="750" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="40" font-weight="800" fill="#1b2330">안전모 · 안전화 · 작업복</text>
+  <text x="204" y="794" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="27" font-weight="500" fill="#5a6575">지급 품목·규격·수령 장소를 출근 전에 확인</text>
+
+  <!-- item 4 -->
+  <rect x="72" y="842" width="936" height="126" rx="24" fill="#ffffff" stroke="#dfe6ee" stroke-width="2"/>
+  <circle cx="140" cy="905" r="32" fill="#e4f2f8"/>
+  <text x="140" y="917" text-anchor="middle" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="34" font-weight="800" fill="#0b5d7a">4</text>
+  <text x="204" y="896" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="40" font-weight="800" fill="#1b2330">기본 공구</text>
+  <text x="204" y="940" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="27" font-weight="500" fill="#5a6575">니퍼 · 펜치 · 드라이버(±) · 줄자 · 커터칼</text>
+
+  <!-- item 5 -->
+  <rect x="72" y="988" width="936" height="126" rx="24" fill="#ffffff" stroke="#dfe6ee" stroke-width="2"/>
+  <circle cx="140" cy="1051" r="32" fill="#e4f2f8"/>
+  <text x="140" y="1063" text-anchor="middle" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="34" font-weight="800" fill="#0b5d7a">5</text>
+  <text x="204" y="1042" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="40" font-weight="800" fill="#1b2330">출근 전날 확인 8가지</text>
+  <text x="204" y="1086" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="27" font-weight="500" fill="#5a6575">출입구 · 집결 시간 · 담당자 · 지급일 · 공구</text>
+
+  <!-- footer -->
+  <rect x="72" y="1146" width="936" height="152" rx="28" fill="#0b5d7a"/>
+  <text x="112" y="1206" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="42" font-weight="800" fill="#ffffff">전화 상담 1877-9153</text>
+  <text x="112" y="1258" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="25" font-weight="500" fill="#cfe6f0">전기기술자 일자리 · 전기공사업체 인력 요청</text>
+  <text x="968" y="1204" text-anchor="end" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="27" font-weight="800" fill="#ffffff">세계로전기인력</text>
+  <text x="968" y="1250" text-anchor="end" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="22" font-weight="500" fill="#cfe6f0">조공·준전공·전공 맞춤 매칭</text>
+</svg>

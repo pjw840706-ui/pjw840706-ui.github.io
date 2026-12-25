@@ -4,7 +4,12 @@ title: "전기 조공 첫 출근 준비물 총정리 — 기초안전보건교�
 date: 2026-12-26 03:42:00 +0900
 description: "전기 현장 첫 출근을 앞둔 조공·초보 기술자를 위해 기초안전보건교육 이수증, 필수 서류, 복장·보호구, 기본 공구, 출근 전날 확인 8가지를 체크리스트로 정리했습니다."
 tags: [현장실무, 전기조공, 첫출근, 기초안전보건교육, 체크리스트]
+image: /assets/images/electrician-first-day-checklist-hero.jpg
 ---
+
+<figure class="post-hero">
+  <img src="/assets/images/electrician-first-day-checklist-hero.jpg" alt="전기 조공 첫 출근 준비물 일러스트: 안전모, 안전화, 절연장갑, 검전기, 니퍼, 드라이버, 전선, 체크리스트" width="1200" height="675" fetchpriority="high">
+</figure>
 
 현장에 처음 나가는 날, 사람들이 현장 입구에서 되돌아가는 이유는 대개 기술이 부족해서가 아닙니다. 교육 이수증을 못 챙겼거나, 출입구를 잘못 찾았거나, 보호구를 누가 주는지 확인하지 않았거나, 출근 시각을 잘못 들었거나 — 전날 확인하지 않은 작은 것 하나 때문입니다.
 
@@ -94,6 +99,14 @@ tags: [현장실무, 전기조공, 첫출근, 기초안전보건교육, 체크�
 
 공구 관리도 실력입니다. 쓴 공구는 제자리에 돌려놓고, 빌린 공구는 바로 돌려주고, 현장에 두고 다니지 않는 습관이 사수와 소장의 신뢰를 만듭니다. 수공구는 손잡이 균열, 날 손상과 헐거움이 없는지 사용 전에 확인하고, 손잡이에 고무가 있다는 이유만으로 절연공구라고 여기지 않습니다.
 
+<aside class="cta-banner" aria-label="전화 상담 안내">
+  <p class="cta-kicker">전기기술자 일자리·투입 상담</p>
+  <p class="cta-title">첫 현장, 조건이 분명한지 함께 확인해 보세요</p>
+  <p class="cta-sub">조공·준전공·전공 맞춤 매칭 — 현장 위치와 공종, 준비물을 먼저 확인해 안내드립니다.</p>
+  <p class="cta-actions"><a class="cta-call" href="tel:1877-9153"><span class="cta-call-label">눌러서 대표번호로 바로 전화</span><span class="cta-call-number">1877-9153</span></a></p>
+  <p class="cta-note">부담 없이 전화 주세요. 통화 시 희망 지역과 가능한 일정을 알려주시면 빠릅니다.</p>
+</aside>
+
 ## 6. 출근 전날 확인할 여덟 가지
 
 출근 전날 밤, 담당자에게 아래 여덟 가지를 확인하세요.
@@ -156,6 +169,22 @@ tags: [현장실무, 전기조공, 첫출근, 기초안전보건교육, 체크�
 현장에서 제일 무서운 건 전기가 아니라, 아무것도 모른 채 서 있는 것입니다. 그리고 기술은 나중에 늘어도 됩니다. 성실함과 책임감은 첫날부터 갖추면 됩니다. 약속한 시간에 나오고, 정리하고, 모르는 것은 묻고, 실수는 숨기지 않는 것 — 이 다섯 가지가 첫 한 달을 결정합니다.
 
 현장에 도착해서 작업을 시작하기 전 점검은 [전기공사 현장 투입 전 5분 점검표](/2026/12/26/first-post/)에서 이어서 확인할 수 있습니다.
+
+<figure class="post-card-news">
+  <img src="/assets/images/electrician-first-day-checklist-card.svg" alt="전기 조공 첫 출근 준비물 5가지 요약 카드: 기초안전보건교육 이수증, 신분증·통장 사본, 안전모·안전화·작업복, 기본 공구, 출근 전날 확인 8가지" width="1080" height="1350" loading="lazy">
+  <figcaption>저장해 두면 좋은 첫 출근 준비물 요약 카드</figcaption>
+</figure>
+
+<aside class="cta-banner" aria-label="전화 상담 안내">
+  <p class="cta-kicker">전화 한 통으로 상담</p>
+  <p class="cta-title">일자리가 필요할 때, 사람이 필요할 때</p>
+  <ul class="cta-options">
+    <li class="cta-option"><strong>전기기술자 일자리·투입 상담</strong><span>조공·준전공·전공 맞춤 매칭</span></li>
+    <li class="cta-option"><strong>전기공사업체 인력 요청</strong><span>서울·경기·인천 현장 빠른 배정</span></li>
+  </ul>
+  <p class="cta-actions"><a class="cta-call" href="tel:1877-9153"><span class="cta-call-label">눌러서 바로 전화</span><span class="cta-call-number">1877-9153</span></a></p>
+  <p class="cta-note">조건을 듣고 가능한 일정을 안내드립니다. 편하게 전화 주세요.</p>
+</aside>
 
 > 이 글은 일반적인 안내입니다. 실제 작업에서는 해당 현장의 안전 규정과 관리감독자의 지시를 우선해야 합니다.
 
