@@ -1,0 +1,28 @@
+---
+layout: default
+---
+<section class="hero">
+  <p class="eyebrow">GitHub Pages 시험 블로그</p>
+  <h1>현장에서 바로 쓰는<br>전기 실무 노트</h1>
+  <p class="hero-desc">{{ site.description }}</p>
+</section>
+
+<section class="post-list" aria-label="글 목록">
+  <h2 class="section-title">최근 글</h2>
+  {% for post in site.posts %}
+  <article class="post-card">
+    <p class="post-meta">
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+      {%- if post.tags.size > 0 %}
+      <span class="meta-sep" aria-hidden="true">·</span>
+      <span class="post-tags">{% for tag in post.tags %}<span class="tag">#{{ tag }}</span>{% endfor %}</span>
+      {%- endif %}
+    </p>
+    <h3 class="post-card-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+    <p class="post-excerpt">{{ post.excerpt | strip_html | normalize_whitespace | truncate: 140 }}</p>
+    <a class="read-more" href="{{ post.url | relative_url }}">글 읽기 →</a>
+  </article>
+  {% else %}
+  <p class="empty">아직 올라온 글이 없습니다.</p>
+  {% endfor %}
+</section>

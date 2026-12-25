@@ -1,0 +1,39 @@
+title: "세계로전기인력 현장 노트 (테스트)"
+tagline: "전기기술자·현장 실무 정보"
+description: "전기공사 현장에서 일하는 기술자에게 도움이 되는 안전·공구·작업 실무 정보를 정리하는 시험용 블로그입니다."
+url: "https://pjw840706-ui.github.io"
+baseurl: ""
+lang: ko-KR
+timezone: Asia/Seoul
+encoding: utf-8
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+permalink: /:year/:month/:day/:title/
+
+# GitHub Pages 기본 지원 플러그인만 사용 (테마·외부 의존성 없음)
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+  - scope:
+      path: ""
+      type: "pages"
+    values:
+      layout: "page"
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
