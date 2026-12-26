@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" role="img" aria-label="욕실 천장 닫기 전 전기팀에게 물어볼 5가지 요약 카드">
+  <title>욕실 천장 닫기 전 전기팀에게 물어볼 5가지</title>
+  <rect width="1080" height="1350" fill="#f4f7fb"/>
+  <circle cx="1040" cy="80" r="170" fill="#e4f2f8"/>
+  <circle cx="905" cy="236" r="26" fill="#f5b700"/>
+
+  <rect x="72" y="64" width="372" height="54" rx="27" fill="#0b5d7a"/>
+  <text x="258" y="101" text-anchor="middle" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="26" font-weight="700" fill="#ffffff">세계로전기인력 · 현장 노트</text>
+
+  <text x="72" y="206" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="72" font-weight="800" letter-spacing="-2" fill="#1b2330">욕실 천장 닫기 전,</text>
+  <text x="72" y="294" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="72" font-weight="800" letter-spacing="-2" fill="#0b5d7a">전기팀에게 물어볼 5가지</text>
+  <text x="72" y="350" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="27" font-weight="500" fill="#5a6575">마감 전에 확인하면 재작업과 분쟁을 줄입니다</text>
+
+  <!-- item 1 -->
+  <rect x="72" y="392" width="936" height="130" rx="24" fill="#ffffff" stroke="#dfe6ee" stroke-width="2"/>
+  <circle cx="140" cy="457" r="32" fill="#e4f2f8"/>
+  <text x="140" y="469" text-anchor="middle" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="34" font-weight="800" fill="#0b5d7a">1</text>
+  <text x="204" y="448" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="40" font-weight="800" fill="#1b2330">환풍기·온풍기·조명 전원</text>
+  <text x="204" y="494" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="27" font-weight="500" fill="#5a6575">기존 선 재사용? 전용 회로? 스위치 위치·개수까지</text>
+
+  <!-- item 2 -->
+  <rect x="72" y="538" width="936" height="130" rx="24" fill="#ffffff" stroke="#dfe6ee" stroke-width="2"/>
+  <circle cx="140" cy="603" r="32" fill="#e4f2f8"/>
+  <text x="140" y="615" text-anchor="middle" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="34" font-weight="800" fill="#0b5d7a">2</text>
+  <text x="204" y="594" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="40" font-weight="800" fill="#1b2330">점검구 위치와 크기</text>
+  <text x="204" y="640" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="27" font-weight="500" fill="#5a6575">환풍기 본체·LED 드라이버·결선 박스에 닿는가</text>
+
+  <!-- item 3 -->
+  <rect x="72" y="684" width="936" height="130" rx="24" fill="#ffffff" stroke="#dfe6ee" stroke-width="2"/>
+  <circle cx="140" cy="749" r="32" fill="#e4f2f8"/>
+  <text x="140" y="761" text-anchor="middle" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="34" font-weight="800" fill="#0b5d7a">3</text>
+  <text x="204" y="740" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="40" font-weight="800" fill="#1b2330">콘센트·스위치 위치</text>
+  <text x="204" y="786" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="27" font-weight="500" fill="#5a6575">도면 기호와 실제 위치·높이·수량 대조</text>
+
+  <!-- item 4 -->
+  <rect x="72" y="830" width="936" height="130" rx="24" fill="#ffffff" stroke="#dfe6ee" stroke-width="2"/>
+  <circle cx="140" cy="895" r="32" fill="#e4f2f8"/>
+  <text x="140" y="907" text-anchor="middle" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="34" font-weight="800" fill="#0b5d7a">4</text>
+  <text x="204" y="886" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="40" font-weight="800" fill="#1b2330">방습·방우 사양</text>
+  <text x="204" y="932" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="27" font-weight="500" fill="#5a6575">제품 IP 등급·방습 장치·제조사 설치 지침</text>
+
+  <!-- item 5 -->
+  <rect x="72" y="976" width="936" height="130" rx="24" fill="#ffffff" stroke="#dfe6ee" stroke-width="2"/>
+  <circle cx="140" cy="1041" r="32" fill="#e4f2f8"/>
+  <text x="140" y="1053" text-anchor="middle" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="34" font-weight="800" fill="#0b5d7a">5</text>
+  <text x="204" y="1032" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="40" font-weight="800" fill="#1b2330">마감 후 손댈 수 없는 구간</text>
+  <text x="204" y="1078" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="27" font-weight="500" fill="#5a6575">천장 속 사진 · 회로표 · 인수인계 기록</text>
+
+  <!-- footer -->
+  <rect x="72" y="1130" width="936" height="152" rx="28" fill="#0b5d7a"/>
+  <text x="112" y="1190" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="42" font-weight="800" fill="#ffffff">전화 상담 1877-9153</text>
+  <text x="112" y="1242" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="25" font-weight="500" fill="#cfe6f0">인테리어·전기공사 현장 협업 상담</text>
+  <text x="968" y="1188" text-anchor="end" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="27" font-weight="800" fill="#ffffff">세계로전기인력</text>
+  <text x="968" y="1234" text-anchor="end" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="22" font-weight="500" fill="#cfe6f0">서울·경기·인천 전기 인력 매칭</text>
+</svg>
