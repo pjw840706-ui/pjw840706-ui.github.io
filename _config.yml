@@ -1,7 +1,9 @@
 title: "세계로전기인력"
-tagline: "서울·경기·인천 전기공사 현장 인력 매칭"
-description: "서울·경기·인천 전기공사 현장에 전공·준전공·조공·소방·통신·계장 기술자를 전날 확정으로 소개합니다. 2014년 등록 정식 허가 유료직업소개소 · 대표번호 1877-9153."
+tagline: "전기 기술자 구직 안내 · 현장 실무 가이드"
+description: "전기공사 현장 기술자(구직) 안내와 현장 실무 가이드 블로그입니다. 구직 상담 1877-9153 · 업체 구인 문의는 업체 구인 메인 홈페이지에서 안내합니다."
 url: "https://pjw840706-ui.github.io"
+main_site_url: "https://segyero-home-pjw840706-6859.vercel.app/"
+naver_blog_url: "https://blog.naver.com/segero_junki"
 baseurl: ""
 lang: ko-KR
 timezone: Asia/Seoul

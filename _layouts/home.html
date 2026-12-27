@@ -2,27 +2,29 @@
 layout: default
 ---
 {%- assign about_url = '/2026/12/26/company-introduction/' | relative_url -%}
-{%- assign naver_url = 'https://blog.naver.com/segero_junki' -%}
+{%- assign main_url = site.main_site_url | default: 'https://segyero-home-pjw840706-6859.vercel.app/' -%}
+{%- assign naver_url = site.naver_blog_url | default: 'https://blog.naver.com/segero_junki' -%}
 
 <section class="hero-landing" aria-labelledby="hero-title">
   <div class="hero-grid">
     <div class="hero-copy">
       <p class="hero-badge"><span class="hero-badge-dot" aria-hidden="true"></span>정식 허가 유료직업소개소 · 2014년 등록</p>
       <h1 class="hero-title" id="hero-title">
-        서울·경기·인천<br>
-        전기공사 현장 전문 인력 매칭<br>
+        서울·경기·인천 전기공사 현장<br>
+        기술자 구직 안내 · 실무 가이드<br>
         <span class="hero-title-brand">세계로전기인력</span>
       </h1>
       <p class="hero-specialties">전공 · 준전공 · 조공 · 소방 · 통신 · 계장</p>
-      <p class="hero-sub">정식 허가 유료직업소개소(2014년 등록) · 전날 확정 배치 원칙</p>
+      <p class="hero-sub">기술자 구직 등록과 전날 확정 안내, 현장에서 바로 쓰는 실무 가이드를 정리합니다.</p>
       <div class="hero-actions">
         <a class="hero-call" href="tel:1877-9153">
-          <span class="hero-call-label"><span aria-hidden="true">📞</span> 전화 상담</span>
+          <span class="hero-call-label"><span aria-hidden="true">📞</span> 구직 상담 전화</span>
           <strong class="hero-call-number">1877-9153</strong>
         </a>
         <a class="hero-secondary" href="#guides">최신 실무 가이드 보기</a>
+        <a class="hero-secondary hero-partner" href="{{ main_url }}" target="_blank" rel="noopener">업체 구인 메인 →</a>
       </div>
-      <p class="hero-note">업체 구인 상담과 기술자 구직 상담 모두 대표번호 한 곳으로 연결됩니다.</p>
+      <p class="hero-note">기술자(구직) 상담은 대표번호 1877-9153으로 연결됩니다. 업체(구인) 문의는 업체 구인 전용 메인 홈페이지에서 안내합니다.</p>
     </div>
     <figure class="hero-media">
       <img src="{{ '/assets/images/pumsem-vs-daily-wage-photo.jpg' | relative_url }}" alt="높은 천장 아래 고소작업차를 타고 천장 배관과 조명 공사를 진행하는 전기공사 현장" width="1200" height="900" fetchpriority="high">
@@ -55,8 +57,8 @@ layout: default
 <section class="landing-section" id="services" aria-labelledby="services-title">
   <div class="section-head">
     <p class="section-eyebrow">이용 안내</p>
-    <h2 class="section-h2" id="services-title">업체는 인원을, 기술자는 일자리를</h2>
-    <p class="section-lead">전화 한 통으로 상담을 시작하세요. 업체(구인)와 기술자(구직) 모두 같은 대표번호로 연결됩니다.</p>
+    <h2 class="section-h2" id="services-title">기술자는 구직 안내, 업체는 구인 전용 홈페이지</h2>
+    <p class="section-lead">기술자(구직) 상담은 대표번호 1877-9153으로 연결됩니다. 업체(구인) 문의는 업체 구인 전용 메인 홈페이지에서 안내합니다.</p>
   </div>
   <div class="service-grid">
     <article class="service-card">
@@ -68,7 +70,10 @@ layout: default
         <li>사업자 확인 기반 거래</li>
         <li>노무비명세서 지원</li>
       </ul>
-      <a class="service-call" href="tel:1877-9153">업체 문의 전화 <strong>1877-9153</strong></a>
+      <div class="service-actions">
+        <a class="service-call" href="tel:1877-9153">업체 문의 전화 <strong>1877-9153</strong></a>
+        <a class="service-partner" href="{{ main_url }}" target="_blank" rel="noopener">업체 전용 메인 홈페이지 보기 →</a>
+      </div>
     </article>
     <article class="service-card">
       <span class="service-icon" aria-hidden="true">👷</span>
@@ -79,7 +84,9 @@ layout: default
         <li>임금체불 적극 대응</li>
         <li>재직증명서·소득확인서 발급 지원</li>
       </ul>
-      <a class="service-call" href="tel:1877-9153">구직 상담 전화 <strong>1877-9153</strong></a>
+      <div class="service-actions">
+        <a class="service-call" href="tel:1877-9153">구직 상담 전화 <strong>1877-9153</strong></a>
+      </div>
     </article>
   </div>
 </section>
@@ -118,7 +125,7 @@ layout: default
     <div class="nap-main">
       <p class="section-eyebrow">공식 정보</p>
       <h2 class="section-h2" id="contact-title">공식 채널 · 기본 정보</h2>
-      <p class="section-lead">상호·대표번호·공식 채널을 하나로 통일해 안내합니다. 전화 상담은 대표번호로 연결됩니다.</p>
+      <p class="section-lead">상호·대표번호·공식 채널을 하나로 통일해 안내합니다. 기술자(구직) 상담은 대표번호로, 업체(구인) 문의는 업체 구인 메인 홈페이지에서 안내합니다.</p>
       <a class="nap-call" href="tel:1877-9153"><span aria-hidden="true">📞</span> 대표번호 1877-9153</a>
     </div>
     <dl class="nap-list">
@@ -131,16 +138,20 @@ layout: default
         <dd><a href="tel:1877-9153">1877-9153</a></dd>
       </div>
       <div class="nap-row">
+        <dt>업체 구인 메인 홈페이지</dt>
+        <dd><a href="{{ main_url }}" target="_blank" rel="noopener">{{ main_url }}</a></dd>
+      </div>
+      <div class="nap-row">
+        <dt>공식 네이버 블로그</dt>
+        <dd><a href="{{ naver_url }}" target="_blank" rel="noopener">{{ naver_url }}</a></dd>
+      </div>
+      <div class="nap-row">
         <dt>활동 지역</dt>
         <dd>서울 · 경기 · 인천</dd>
       </div>
       <div class="nap-row">
         <dt>업무 분야</dt>
         <dd>전공 · 준전공 · 조공 · 소방 · 통신 · 계장</dd>
-      </div>
-      <div class="nap-row">
-        <dt>공식 네이버 블로그</dt>
-        <dd><a href="{{ naver_url }}" target="_blank" rel="noopener">{{ naver_url }}</a></dd>
       </div>
       <div class="nap-row">
         <dt>회사 소개 상세</dt>
@@ -186,8 +197,9 @@ layout: default
 </section>
 
 <section class="closing-cta" aria-labelledby="closing-title">
-  <p class="closing-kicker">전화 상담 1877-9153</p>
-  <h2 class="closing-title" id="closing-title">업체 구인도, 기술자 구직도<br>대표번호 하나로 상담합니다</h2>
+  <p class="closing-kicker">기술자 구직 상담 1877-9153</p>
+  <h2 class="closing-title" id="closing-title">기술자 구직은 대표번호로<br>업체 구인은 메인 홈페이지에서</h2>
   <a class="closing-call" href="tel:1877-9153"><span aria-hidden="true">📞</span> 1877-9153 바로 전화</a>
+  <p class="closing-partner"><a href="{{ main_url }}" target="_blank" rel="noopener">업체 구인 메인 홈페이지 보기 →</a></p>
   <p class="closing-note">서울 · 경기 · 인천 전기공사 현장 · 세계로전기인력</p>
 </section>

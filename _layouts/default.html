@@ -64,10 +64,10 @@
     "@id": "{{ '/' | absolute_url }}#organization",
     "name": "세계로전기인력",
     "legalName": "(주)세계로전기소방",
-    "description": "서울·경기·인천 전기공사 현장에 전공·준전공·조공·소방·통신·계장 기술자를 전날 확정으로 소개하는 정식 허가 유료직업소개소입니다.",
+    "description": "전기공사 현장 기술자(구직) 안내와 현장 실무 가이드를 제공하는 세계로전기인력 블로그입니다. 업체(구인) 문의는 업체 구인 메인 홈페이지에서 안내합니다.",
     "telephone": "+82-1877-9153",
     "url": "{{ '/' | absolute_url }}",
-    "sameAs": ["https://blog.naver.com/segero_junki"],
+    "sameAs": ["https://blog.naver.com/segero_junki", "https://segyero-home-pjw840706-6859.vercel.app/"],
     "foundingDate": "2016",
     "areaServed": [
       { "@type": "AdministrativeArea", "name": "서울특별시" },
@@ -105,6 +105,7 @@
       <nav class="site-nav" aria-label="주 메뉴">
         <a href="{{ '/' | relative_url }}#guides">실무 가이드</a>
         <a href="{{ '/' | relative_url }}#contact">회사 정보</a>
+        <a class="nav-partner" href="{{ site.main_site_url | default: 'https://segyero-home-pjw840706-6859.vercel.app/' }}" target="_blank" rel="noopener">업체 구인 메인 →</a>
         <a class="nav-call" href="tel:1877-9153" aria-label="전화 상담 1877-9153"><span aria-hidden="true">📞</span> 1877-9153</a>
       </nav>
     </div>
@@ -115,9 +116,10 @@
   <footer class="site-footer">
     <div class="wrap wrap--wide">
       <p class="footer-brand"><strong>세계로전기인력</strong> · (주)세계로전기소방</p>
-      <p>서울 · 경기 · 인천 전기공사 현장 전문 인력 매칭 · 대표번호 <a href="tel:1877-9153">1877-9153</a></p>
+      <p>전기 기술자 구직 안내 · 현장 실무 가이드 블로그 · 대표번호 <a href="tel:1877-9153">1877-9153</a></p>
+      <p class="footer-official"><span class="footer-label">업체 구인 메인 홈페이지</span> <a href="{{ site.main_site_url | default: 'https://segyero-home-pjw840706-6859.vercel.app/' }}" target="_blank" rel="noopener">{{ site.main_site_url | default: 'https://segyero-home-pjw840706-6859.vercel.app/' }}</a></p>
       <p class="footer-note">
-        <a href="https://blog.naver.com/segero_junki" target="_blank" rel="noopener">네이버 블로그</a>
+        <span class="footer-label">공식 네이버 블로그</span> <a href="{{ site.naver_blog_url | default: 'https://blog.naver.com/segero_junki' }}" target="_blank" rel="noopener">{{ site.naver_blog_url | default: 'https://blog.naver.com/segero_junki' }}</a>
         <span class="meta-sep" aria-hidden="true">·</span>
         <a href="{{ '/2026/12/26/company-introduction/' | relative_url }}">회사 소개</a>
         <span class="meta-sep" aria-hidden="true">·</span>

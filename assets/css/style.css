@@ -202,7 +202,7 @@ button:focus-visible {
   filter: brightness(1.08);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 700px) {
   .site-nav a:not(.nav-call) {
     display: none;
   }
@@ -668,6 +668,17 @@ main {
 
 .site-footer p {
   margin: 0 0 4px;
+}
+
+.footer-label {
+  margin-right: 4px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.site-footer .footer-official a,
+.site-footer .footer-note a {
+  overflow-wrap: anywhere;
 }
 
 .footer-note {
