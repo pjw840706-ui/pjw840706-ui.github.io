@@ -4,7 +4,13 @@ title: "요비선은 아는데 입선은 왜 막힐까? 입선 전 확인표"
 date: 2026-12-26 14:00:00 +0900
 description: "요비선이 배관에서 막히는 이유와 입선 전 확인 5가지. 억지로 당기기 전에 판단 기준부터 확인하세요. 세계로전기인력 1877-9153"
 tags: [현장실무, 입선, 요비선, 체크리스트]
+image: /assets/images/yobiseon-ipseon-checklist-photo.jpg
 ---
+
+<figure class="post-hero">
+  <img src="/assets/images/yobiseon-ipseon-checklist-photo.jpg" alt="입선 전 현장: 주름관 배관과 여러 가닥 전선이 원형으로 모여 있는 모습" width="1200" height="900" fetchpriority="high">
+  <figcaption>입선 전 배관(주름관)과 전선 가닥이 한데 모인 현장. 굵기와 가닥 수를 먼저 확인합니다.</figcaption>
+</figure>
 
 요비선은 아는데 입선은 왜 막힐까요? 현장에서 가장 많이 시간 잡아먹는 구간입니다.
 

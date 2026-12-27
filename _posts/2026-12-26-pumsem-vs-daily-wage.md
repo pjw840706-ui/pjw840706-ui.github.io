@@ -4,7 +4,13 @@ title: "전기공사 품셈이 곧 일당일까요? 공수 산정 검토표"
 date: 2026-12-26 14:10:00 +0900
 description: "품셈은 공사원가 기준, 일당은 시장 단가입니다. 둘을 섞으면 견적이 틀어집니다. 공수 산정 체크리스트와 무료 인건비 품 계산 상담. 1877-9153"
 tags: [전기인력, 품셈, 인건비계산, 전날확정]
+image: /assets/images/pumsem-vs-daily-wage-photo.jpg
 ---
+
+<figure class="post-hero">
+  <img src="/assets/images/pumsem-vs-daily-wage-photo.jpg" alt="높은 천장 아래 고소작업차를 타고 천장 배관·조명 공사를 진행하는 현장" width="1200" height="900" fetchpriority="high">
+  <figcaption>천장 배관과 조명 공사가 들어가는 큰 현장. 작업량을 공수로 바꿔 보는 것이 품셈과 일당을 가르는 출발점입니다.</figcaption>
+</figure>
 
 전기공사 품셈이 곧 일당일까요? 아닙니다.
 

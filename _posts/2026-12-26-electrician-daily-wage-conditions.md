@@ -4,7 +4,13 @@ title: "같은 전공인데 일당이 다른 이유 — 전기공 일당 결정�
 date: 2026-12-26 14:05:00 +0900
 description: "조공 18~19만, 일반전공 23~25만, 책임소장 30~32만. 같은 전공인데 일당이 갈리는 조건을 정리했습니다. 세계로전기인력 1877-9153"
 tags: [전기인력, 전기공일당, 단가표, 전날확정]
+image: /assets/images/electrician-daily-wage-conditions-photo.jpg
 ---
+
+<figure class="post-hero">
+  <img src="/assets/images/electrician-daily-wage-conditions-photo.jpg" alt="안전모와 공구벨트를 찬 전기기술자가 벽면 배선을 작업하는 뒷모습" width="1200" height="900" fetchpriority="high">
+  <figcaption>공구벨트 하나로 현장을 움직이는 전기기술자. 같은 전공이라도 장비 보유와 독립 수행에 따라 일당이 갈립니다.</figcaption>
+</figure>
 
 같은 전공인데 일당이 왜 다를까요? 연차 때문만이 아닙니다.
 

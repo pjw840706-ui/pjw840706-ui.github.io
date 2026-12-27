@@ -4,7 +4,13 @@ title: "전기공사 현장 투입 전 5분 점검표"
 date: 2026-12-26 00:10:00 +0900
 description: "현장에 들어가기 전 5분만 투자해 확인하면 좋은 안전장비, 절연공구, 검전기, 작업 범위 체크리스트를 정리했습니다."
 tags: [현장실무, 전기안전, 체크리스트]
+image: /assets/images/first-post-photo.jpg
 ---
+
+<figure class="post-hero">
+  <img src="/assets/images/first-post-photo.jpg" alt="현장 분전함 내부: 메인 차단기와 6개의 누전차단기, 단자대 배선, 전기위험 표지" width="1156" height="1200" fetchpriority="high">
+  <figcaption>작업 전 분전함의 누전차단기와 배선 상태부터 눈으로 확인합니다.</figcaption>
+</figure>
 
 안녕하세요. **세계로전기인력 현장 노트**의 첫 시험 글입니다. 앞으로 이곳에는 전기공사 현장에서 일하는 기술자와 실무자에게 바로 쓸 수 있는 짧은 정보를 정리해 올릴 예정입니다.
 
