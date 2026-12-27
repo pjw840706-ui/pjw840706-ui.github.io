@@ -412,56 +412,56 @@ footer .fbtns a.home{background:var(--field);border:1px solid var(--line2);color
     ROWS = grid.map(function(d){ var c = calc(d); c.daily = d; return c; });
   })();
 
+  var lastQueryKey = null;
   function renderTable(){
     var q = state.query;
     var qDigits = q.replace(/[^0-9]/g, "");
     var qMan = q.indexOf("만") !== -1 && qDigits.length > 0;
     var qVal = qMan ? parseInt(qDigits,10) * 10000 : null;
 
-    // 현재 일당과 가장 가까운 행
-    var nearIdx = 0, nearDiff = Infinity;
-    for(var i=0;i<ROWS.length;i++){
-      var diff = Math.abs(ROWS[i].daily - state.daily);
-      if(diff < nearDiff){ nearDiff = diff; nearIdx = i; }
-    }
+    var visibleRows = ROWS.filter(function(row){
+      if(!qDigits) return true;
+      // "25만" 처럼 넣으면 그 금액만, 숫자만 넣으면 금액 문자열 부분일치
+      return qMan ? (row.daily === qVal) : (String(row.daily).indexOf(qDigits) !== -1);
+    });
 
-    var html = [];
-    var shown = 0;
-    for(var r=0; r<ROWS.length; r++){
-      var row = ROWS[r];
-      var visible = true;
-      if(qDigits){
-        // "25만" 처럼 넣으면 그 금액만, 숫자만 넣으면 금액 문자열 부분일치
-        visible = qMan ? (row.daily === qVal) : (String(row.daily).indexOf(qDigits) !== -1);
-      }
-      if(!visible) continue;
-      shown++;
-      var cls = (r === nearIdx) ? ' class="near"' : '';
-      html.push('<tr data-d="'+row.daily+'"'+cls+'>'+
-        '<td>'+fmt(row.daily)+'</td>'+
-        '<td>'+(row.income?fmt(row.income):"-")+'</td>'+
-        '<td>'+(row.local?fmt(row.local):"-")+'</td>'+
-        '<td>'+fmt(row.emp)+'</td>'+
-        '<td>'+fmt(row.under8)+'</td>'+
-        '<td>'+fmt(row.pension)+'</td>'+
-        '<td>'+fmt(row.health)+'</td>'+
-        '<td>'+fmt(row.ltc)+'</td>'+
-        '<td>'+fmt(row.over8)+'</td>'+
-      '</tr>');
-    }
-    $("tbody").innerHTML = html.join("");
-    $("noResult").hidden = shown > 0;
-
-    // 표 안쪽 스크롤만 맞춘다: 검색 중이면 맨 위, 아니면 현재 금액 근처 행이 보이게
     var wrap = $("tblwrap");
-    if(qDigits || shown === 0){
+    if(q !== lastQueryKey){
+      // 검색어가 바뀔 때만 표 본문을 다시 그린다 (일당 변경 시에는 강조 행만 이동)
+      lastQueryKey = q;
+      $("tbody").innerHTML = visibleRows.map(function(row){
+        return '<tr data-d="'+row.daily+'">'+
+          '<td>'+fmt(row.daily)+'</td>'+
+          '<td>'+(row.income?fmt(row.income):"-")+'</td>'+
+          '<td>'+(row.local?fmt(row.local):"-")+'</td>'+
+          '<td>'+fmt(row.emp)+'</td>'+
+          '<td>'+fmt(row.under8)+'</td>'+
+          '<td>'+fmt(row.pension)+'</td>'+
+          '<td>'+fmt(row.health)+'</td>'+
+          '<td>'+fmt(row.ltc)+'</td>'+
+          '<td>'+fmt(row.over8)+'</td>'+
+        '</tr>';
+      }).join("");
+      $("noResult").hidden = visibleRows.length > 0;
       wrap.scrollTop = 0;
-    } else {
-      var nearEl = $("tbody").querySelector("tr.near");
-      if(nearEl){
-        var center = nearEl.offsetTop - wrap.clientHeight/2;
-        if(nearEl.offsetTop > wrap.scrollTop + wrap.clientHeight - 40 || nearEl.offsetTop < wrap.scrollTop){
-          wrap.scrollTop = Math.max(0, center);
+      wrap.scrollLeft = 0;
+    }
+
+    // 현재 일당과 가장 가까운 행(보이는 행 중)을 강조
+    var nearRow = null, nearDiff = Infinity;
+    for(var i=0;i<visibleRows.length;i++){
+      var diff = Math.abs(visibleRows[i].daily - state.daily);
+      if(diff < nearDiff){ nearDiff = diff; nearRow = visibleRows[i]; }
+    }
+    var prev = $("tbody").querySelector("tr.near");
+    if(prev) prev.classList.remove("near");
+    if(nearRow){
+      var tr = $("tbody").querySelector('tr[data-d="'+nearRow.daily+'"]');
+      if(tr){
+        tr.classList.add("near");
+        // 강조 행이 표 안쪽 스크롤 밖에 있으면 보이도록 맞춘다 (검색 중에는 맨 위 유지)
+        if(!qDigits && (tr.offsetTop > wrap.scrollTop + wrap.clientHeight - 40 || tr.offsetTop < wrap.scrollTop)){
+          wrap.scrollTop = Math.max(0, tr.offsetTop - wrap.clientHeight/2);
         }
       }
     }
