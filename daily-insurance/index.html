@@ -149,7 +149,6 @@ thead th:nth-child(5),thead th:nth-child(9){color:var(--orange2)}
 /* 푸터 */
 footer{margin:22px 0 8px;text-align:center;color:var(--sub);font-size:14px;line-height:1.7}
 footer .fcomp{font-size:16px;font-weight:900;color:var(--ink)}
-footer .fcomp span{color:var(--c-orange, #F97316)}
 footer .fbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0 10px}
 footer .fbtns a{text-decoration:none;font-weight:900;border-radius:999px;padding:11px 18px;font-size:15px}
 footer .fbtns a.call{background:var(--orange);color:#1a0e02}
@@ -482,6 +481,7 @@ footer .fbtns a.home{background:var(--field);border:1px solid var(--line2);color
   });
 
   // ---- 렌더 ----
+  var lastTableDaily = -1;
   function render(){
     var d = state.daily;
     var c = calc(d);
@@ -555,7 +555,11 @@ footer .fbtns a.home{background:var(--field);border:1px solid var(--line2);color
     $("stickyLabel").textContent = "하루 실수령액 · " + (isOver8 ? "8일 이상" : "8일 미만");
     $("stickyNet").textContent = won(net);
 
-    renderTable();
+    // 조견표는 일당이 바뀔 때만 다시 그린다 (모드·일수 변경 시 불필요한 DOM 교체 방지)
+    if(lastTableDaily !== state.daily){
+      lastTableDaily = state.daily;
+      renderTable();
+    }
   }
 
   // 초기 표시
