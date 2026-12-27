@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>전기공사 물량산출 견적 | 세계로전기인력</title>
+<meta name="description" content="물량산출서 넣으면 품셈 기준 인건비·자재비 자동 계산, PDF 견적서 출력. 참고용 견적 웹앱.">
+<meta property="og:title" content="전기공사 견적서 | 세계로전기인력">
+<meta property="og:description" content="견적서 아직 엑셀로 뽑아요? 폰에서 항목 넣고 PDF로 바로 저장하세요.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{--navy:#0a1730;--navy2:#12244a;--card:#13264d;--line:#263a66;--ink:#f2f5fb;--sub:#a9b7d4;--orange:#ff7a1a;--orange2:#ffa04d;--field:#0d1d3d;--ok:#3ddc84}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:linear-gradient(180deg,#08122a,#0a1730 220px,#0d1d3d);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+.wrap{max-width:760px;margin:auto;padding:0 14px 120px}
+header{padding:26px 2px 16px}
+.badge{display:inline-block;background:var(--orange);color:#1a0e02;font-weight:900;font-size:13px;padding:4px 10px;border-radius:999px}
+h1{font-size:32px;line-height:1.2;margin:12px 0 6px;font-weight:900}
+h1 em{color:var(--orange2);font-style:normal}
+.lead{color:var(--sub);margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.card h2{font-size:19px;margin:0 0 12px;font-weight:900}
+.card h2 span{color:var(--orange2)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid .full{grid-column:1/-1}
+label{display:block;font-size:13px;color:var(--sub);font-weight:700;margin-bottom:4px}
+input,select,textarea{width:100%;background:var(--field);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:13px 12px;font:inherit;font-size:16px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--orange);border-color:transparent}
+.row{background:#0e2050;border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.row-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.tag{font-size:12px;font-weight:900;padding:3px 9px;border-radius:999px;background:#1d3568;color:#cfe0ff}
+.tag.labor{background:var(--orange);color:#1a0e02}
+.amount{font-weight:900;font-size:19px;color:var(--orange2);text-align:right}
+.del{background:none;border:1px solid #5a2b2b;color:#ff9d9d;border-radius:10px;padding:7px 12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.adds{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+button.add{background:#1a3270;border:1.5px dashed #3d5da3;color:var(--ink);border-radius:14px;padding:16px 8px;font:inherit;font-weight:900;font-size:16px;cursor:pointer}
+button.add:active{background:#23408a}
+.totals div{display:flex;justify-content:space-between;padding:8px 2px;border-bottom:1px solid var(--line)}
+.totals div:last-child{border:0}
+.totals .grand{font-size:24px;font-weight:900;color:var(--orange2);padding-top:14px}
+.seg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0}
+.seg button{background:var(--field);border:1px solid var(--line);color:var(--sub);border-radius:12px;padding:13px 4px;font:inherit;font-weight:900;cursor:pointer}
+.seg button.on{background:var(--orange);color:#1a0e02;border-color:var(--orange)}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:rgba(8,18,42,.96);border-top:1px solid var(--line);padding:12px 14px calc(12px + env(safe-area-inset-bottom));backdrop-filter:blur(6px)}
+.sticky-in{max-width:760px;margin:auto;display:flex;gap:10px;align-items:center}
+.sticky .sum{flex:1}
+.sticky .sum small{display:block;color:var(--sub);font-size:12px;font-weight:700}
+.sticky .sum b{font-size:21px;color:var(--orange2)}
+.pdf{background:var(--orange);color:#1a0e02;border:0;border-radius:16px;padding:17px 22px;font:inherit;font-size:18px;font-weight:900;cursor:pointer}
+.reset{background:none;border:1px solid var(--line);color:var(--sub);border-radius:14px;padding:16px 14px;font:inherit;font-weight:700;cursor:pointer}
+footer{text-align:center;color:var(--sub);padding:22px 0 6px;font-size:15px}
+footer b{color:var(--ink);font-size:19px}
+footer a{color:var(--orange2);text-decoration:none;font-weight:900}
+.hint{font-size:13px;color:var(--sub);margin-top:8px}
+.src{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#123d2a;color:#7ee2a8}
+.src.ex{background:#3d2f12;color:#ffd27e}
+.upload{border:1.5px dashed #3d5da3;border-radius:14px;padding:16px;text-align:center;color:var(--sub)}
+.upload input{margin-top:10px}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.tabs button{background:var(--field);border:1px solid var(--line);color:var(--sub);border-radius:14px;padding:15px 4px;font:inherit;font-weight:900;cursor:pointer}
+.tabs button.on{background:var(--orange);color:#1a0e02;border-color:var(--orange)}
+#filePreviewFrame{display:none;width:100%;height:420px;border:1px solid var(--line);border-radius:12px;margin-top:10px;background:#fff}
+#fileList{text-align:left;margin-top:10px;font-size:14px}
+.hiddenSec{display:none!important}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal.open{display:flex}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:20px 20px 0 0;padding:20px;width:100%;max-width:760px;max-height:92vh;overflow:auto}
+.sheet h2{margin:0 0 6px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--sub);margin:14px 0}
+.check input{width:auto;margin-top:3px;transform:scale(1.3)}
+.req{background:var(--orange);color:#1a0e02;text-decoration:none;border-radius:16px;padding:17px 16px;font-weight:900;font-size:17px;text-align:center}
+.callbtn{background:#1a3270;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:16px;padding:17px 14px;font-weight:900;text-align:center}
+@media(max-width:560px){.sticky-in{flex-wrap:wrap}.sticky .sum{flex:1 1 100%}.req{flex:1}.pdf{flex:1}}
+#printArea{display:none}
+@media print{
+  body{background:#fff;color:#111}
+  .wrap,.sticky{display:none!important}
+  #printArea{display:block;padding:28px;font-family:"Noto Sans KR",sans-serif}
+  #printArea h1{text-align:center;font-size:30px;letter-spacing:8px;margin:0 0 22px;color:#111}
+  #printArea table{width:100%;border-collapse:collapse;font-size:13px}
+  #printArea th,#printArea td{border:1px solid #555;padding:7px 8px}
+  #printArea th{background:#eef1f7}
+  #printArea .r{text-align:right}
+  #printArea .meta{margin-bottom:16px;font-size:14px;line-height:1.9}
+  #printArea .tot{margin-top:14px;margin-left:auto;width:55%}
+  #printArea .foot{margin-top:34px;text-align:center;font-size:14px;line-height:1.9}
+  @page{margin:14mm}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="badge">무료 · 가입 없음</span>
+  <h1>전기공사 물량산출 견적<br><em>물량 넣으면 바로 계산</em></h1>
+  <p class="lead">시방서·도면 물량산출서 항목을 넣으면 품셈 기준 인건비와 자재비를 계산해요.</p><p class="hint" style="color:var(--orange2);font-weight:700">참고용 견적입니다. 실제 단가는 현장 조건·작업 내용·숙련도에 따라 달라집니다.</p>
+</header>
+
+<section class="card">
+  <h2><span>1</span> 기본 정보</h2>
+  <div class="grid">
+    <div><label>받는 업체명</label><input id="client" placeholder="예) OO건설"></div>
+    <div><label>견적 업체명</label><input id="company" placeholder="예) OO전기"></div>
+    <div class="full"><label>공사명</label><input id="project" placeholder="예) 공장 분전반 교체 및 배선 공사"></div>
+    <div><label>견적 날짜</label><input id="date" type="date"></div>
+    <div><label>담당자 / 연락처</label><input id="manager" placeholder="예) 홍길동 010-0000-0000"></div>
+    <div><label>투입 장소</label><input id="place" placeholder="예) 울산 OO 현장"></div>
+    <div><label>작업 시간</label><input id="worktime" placeholder="예) 08:00 ~ 17:00 (기본 8시간)"></div>
+    <div class="full"><label>작업 내용</label><input id="workdesc" placeholder="예) 케이블 풀링, 트레이 설치, 결선"></div>
+  </div>
+</section>
+
+
+<section class="card">
+  <h2>견적 방식 선택</h2>
+  <div class="tabs" id="modeTabs">
+    <button data-mode="qty">물량산출로 계산</button>
+    <button data-mode="direct">견적서 직접 작성</button>
+    <button data-mode="both" class="on">둘 다 보기</button>
+  </div>
+  <p class="hint">도면·시방서·물량산출서가 있으면 물량산출로, 항목을 바로 아시면 직접 작성으로 하세요. 둘 다 써서 합칠 수도 있어요.</p>
+  <button class="reset" onclick="resetAll()">입력 초기화</button>
+</section>
+
+<section class="card" id="qtySection">
+  <h2><span>2</span> 물량산출 견적</h2>
+  <p class="hint">공종을 고르고 물량을 넣으면 <b>인건비 = 물량 × 품(인) × 노임단가</b>, 자재비는 물량 × 자재단가로 계산해요. 품·단가는 모두 직접 고칠 수 있어요.</p>
+  <p class="hint"><span class="src">품셈 확인</span> 전기공사 표준품셈에서 확인한 값 &nbsp; <span class="src ex">예시</span> 현장마다 달라 수정해서 쓰는 예시값</p>
+  <div class="upload">
+    <b>도면·시방서·물량산출서 파일 올리기</b><br>
+    CSV·텍스트 물량산출서는 항목·수량을 읽어 표에 자동 입력해요. PDF·사진 도면/시방서는 미리보기만 되고 자동 물량 추출은 안 돼요. 보면서 아래 항목을 직접 입력해 주세요. 엑셀은 CSV로 저장해서 올려주세요. 파일은 서버로 전송되지 않고 이 기기에서만 처리돼요.
+    <input type="file" id="qtyFile" multiple accept=".csv,.txt,.xlsx,.xls,.pdf,.docx,.hwp,.dwg,image/*">
+    <div id="fileList"></div>
+    <div id="fileMsg" class="hint"></div>
+    <img id="filePreview" style="display:none;max-width:100%;border-radius:12px;margin-top:10px" alt="업로드한 도면·시방서 미리보기">
+    <iframe id="filePreviewFrame" title="업로드한 PDF 도면·시방서 미리보기"></iframe>
+  </div>
+  <div id="qrows"></div>
+  <div class="adds">
+    <button class="add" onclick="addQ()">＋ 물량 항목 추가</button>
+    <button class="add" onclick="qToRows()">물량 합계를 견적 항목에 반영</button>
+  </div>
+  <div class="totals" style="margin-top:12px">
+    <div><span>물량산출 인건비</span><b id="qLabor">0원</b></div>
+    <div><span>물량산출 자재비</span><b id="qMaterial">0원</b></div>
+    <div class="grand"><span>물량산출 합계</span><span id="qTotal">0원</span></div>
+  </div>
+  <p class="hint">노임단가 기본값은 세계로 일반전공 단가 240,000원/MD예요. 참고로 2026년 상반기 내선전공 시중노임은 273,676원/일(대한건설협회 건설업 임금실태조사)로 공표돼 있어요. 현장 단가에 맞게 고쳐 쓰세요.</p>
+</section>
+
+<section class="card" id="directSection">
+  <h2><span>3</span> 견적서 직접 작성</h2>
+  <p class="hint">등급별 인건비와 자재·경비 항목을 직접 넣어 견적서를 작성해요. 물량산출 합계를 반영한 항목도 여기에 들어와요.</p>
+  <div id="rows"></div>
+  <div class="adds">
+    <button class="add" onclick="addRow('labor')">＋ 인건비</button>
+    <button class="add" onclick="addRow('material')">＋ 자재비</button>
+    <button class="add" onclick="addRow('expense')">＋ 경비</button>
+    <button class="add" onclick="addRow('etc')">＋ 기타 항목</button>
+  </div>
+  <p class="hint">인건비 단가는 등급 선택하면 자동으로 들어가고, 직접 고칠 수 있어요. 입력한 내용은 이 폰에 자동 저장됩니다.</p>
+</section>
+
+<section class="card totals">
+  <h2><span>4</span> 합계</h2>
+  <label>부가세</label>
+  <div class="seg" id="vatSeg">
+    <button data-v="separate" class="on">별도 (+10%)</button>
+    <button data-v="included">포함</button>
+    <button data-v="none">없음</button>
+  </div>
+  <div><span>인건비</span><b id="tLabor">0원</b></div>
+  <div><span>자재비</span><b id="tMaterial">0원</b></div>
+  <div><span>경비·기타</span><b id="tEtc">0원</b></div>
+  <div><span>공급가액</span><b id="tSupply">0원</b></div>
+  <div><span>부가세</span><b id="tVat">0원</b></div>
+  <div class="grand"><span>총액</span><span id="tGrand">0원</span></div>
+  <div style="margin-top:12px"><label>비고</label><textarea id="memo" rows="2" placeholder="예) 자재는 현장 지급, 작업 기간 3일"></textarea></div>
+</section>
+
+<section class="card">
+  <h2><span>5</span> 조건·특약</h2>
+  <div class="grid">
+    <div><label>연장근무(OT) 단가 (원/시간·인)</label><input id="ot" inputmode="numeric" placeholder="예) 65000"></div>
+    <div><label>단가 기준</label><input id="basis" value="Man-day(인-일) 단가"></div>
+    <div class="full"><label>포함 항목</label><textarea id="includes" rows="3">작업자 4대보험 및 근재보험 가입비 / 숙박비·식대·이동 교통비 / 개인 보호구(안전모, 안전화, 안전대 등) 및 기본 안전용품</textarea></div>
+    <div class="full"><label>정산 조건</label><textarea id="settle" rows="2">예정 물량은 현장 상황에 따라 변동될 수 있으며, 실제 투입된 Man-day에 따라 정산합니다.</textarea></div>
+  </div>
+  <p class="hint">위 조건은 실제 인력 견적서 양식 기준 기본값이에요. 현장에 맞게 고쳐 쓰세요.</p>
+</section>
+
+<footer>
+  전기 기술자, 전날 확정으로 보내드립니다.<br>
+  <b>세계로전기인력</b> <a href="tel:18779153">1877-9153</a> / <a href="tel:01030623535">010-3062-3535</a>
+</footer>
+</div>
+
+<div class="sticky"><div class="sticky-in">
+  <div class="sum"><small>총액 (참고용 견적)</small><b id="stickyTotal">0원</b></div>
+  <a class="req" href="https://docs.google.com/forms/d/e/1FAIpQLSfaNZNteP4g4AoA_RMLa3z-IOMeOhq9MAx0chyBJI_DN58kPA/viewform" target="_blank" rel="noopener">인력 요청하기</a>
+  <a class="callbtn" href="tel:18779153">1877-9153</a>
+  <button class="pdf" onclick="openGate()">PDF 견적서</button>
+</div></div>
+
+<div class="modal" id="gateModal" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <h2>견적서 받기 전 업체정보 확인</h2>
+    <p class="hint">PDF 견적서에 들어갈 업체정보예요. 인력 요청이 필요하시면 아래 버튼으로 바로 이어집니다.</p>
+    <div class="grid">
+      <div><label>업체명 *</label><input id="gCompany" placeholder="예) OO전기"></div>
+      <div><label>담당자 이름 *</label><input id="gName" placeholder="예) 홍길동"></div>
+      <div class="full"><label>연락처 *</label><input id="gPhone" inputmode="tel" placeholder="예) 010-1234-5678"></div>
+    </div>
+    <label class="check"><input type="checkbox" id="gAgree"><span>[필수] 개인정보 수집·이용 동의 — 수집 항목: 업체명, 담당자 이름, 연락처 / 목적: 인력 요청 상담과 배치 연락 / 동의하지 않으시면 1877-9153으로 전화로 요청해 주세요.</span></label>
+    <div id="gateMsg" class="hint" style="color:#ff9d9d;font-weight:700"></div>
+    <div class="adds">
+      <button class="add" onclick="closeGate()">닫기</button>
+      <button class="pdf" onclick="confirmGate()">확인하고 PDF 받기</button>
+    </div>
+    <p class="hint" style="text-align:center;margin-top:14px">기술자가 필요하시면 <a href="https://docs.google.com/forms/d/e/1FAIpQLSfaNZNteP4g4AoA_RMLa3z-IOMeOhq9MAx0chyBJI_DN58kPA/viewform" target="_blank" rel="noopener" style="color:var(--orange2);font-weight:900">인력 요청하기</a> · <a href="tel:18779153" style="color:var(--orange2);font-weight:900">1877-9153</a></p>
+  </div>
+</div>
+
+<div id="printArea"></div>
+
+<script>
+const GRADES=[["조공",190000],["준전공",210000],["일반전공",240000],["A급 전공",270000],["책임자급",300000]];
+const CAT={labor:"인건비",material:"자재비",expense:"경비",etc:"기타"};
+let vat="separate";
+let rows=[];
+const $=id=>document.getElementById(id);
+const won=n=>Math.round(n).toLocaleString("ko-KR")+"원";
+const num=v=>{const n=parseFloat(String(v).replace(/[^0-9.\-]/g,""));return isNaN(n)?0:n};
+
+function blank(cat){
+  if(cat==="labor")return{cat,grade:"일반전공",name:"일반전공",spec:"",people:1,gongsu:1,qty:1,unit:"공수",price:240000};
+  return{cat,grade:"",name:"",spec:"",people:1,gongsu:1,qty:1,unit:cat==="material"?"개":"식",price:0};
+}
+function amount(r){return r.cat==="labor"?num(r.people)*num(r.gongsu)*num(r.price):num(r.qty)*num(r.price)}
+
+function render(){
+  const box=$("rows");box.innerHTML="";
+  rows.forEach((r,i)=>{
+    const d=document.createElement("div");d.className="row";
+    let fields="";
+    if(r.cat==="labor"){
+      const opts=GRADES.map(g=>`<option ${g[0]===r.grade?"selected":""}>${g[0]}</option>`).join("");
+      fields=`<div class="grid">
+        <div><label>등급</label><select onchange="setGrade(${i},this.value)">${opts}</select></div>
+        <div><label>단가 (원/MD)</label><input inputmode="numeric" value="${r.price}" onchange="setF(${i},'price',this.value)"></div>
+        <div><label>인원 (명)</label><input inputmode="decimal" value="${r.people}" onchange="setF(${i},'people',this.value)"></div>
+        <div><label>일수 (공수)</label><input inputmode="decimal" value="${r.gongsu}" onchange="setF(${i},'gongsu',this.value)"></div>
+      </div>`;
+    }else{
+      fields=`<div class="grid">
+        <div class="full"><label>품명</label><input value="${esc(r.name)}" placeholder="${r.cat==="material"?"예) CV 케이블":r.cat==="expense"?"예) 고소작업대 임대":"품명 입력"}" onchange="setF(${i},'name',this.value)"></div>
+        <div><label>규격</label><input value="${esc(r.spec)}" placeholder="예) 4SQ 3C" onchange="setF(${i},'spec',this.value)"></div>
+        <div><label>단위</label><input value="${esc(r.unit)}" onchange="setF(${i},'unit',this.value)"></div>
+        <div><label>수량</label><input inputmode="decimal" value="${r.qty}" onchange="setF(${i},'qty',this.value)"></div>
+        <div><label>단가 (원)</label><input inputmode="numeric" value="${r.price}" onchange="setF(${i},'price',this.value)"></div>
+      </div>`;
+    }
+    d.innerHTML=`<div class="row-top"><span class="tag ${r.cat==="labor"?"labor":""}">${CAT[r.cat]}</span>
+      <span class="amount">${won(amount(r))}</span>
+      <button class="del" onclick="delRow(${i})">삭제</button></div>${fields}`;
+    box.appendChild(d);
+  });
+  totals();save();
+}
+function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
+function setF(i,k,v){rows[i][k]=v;render()}
+function setGrade(i,g){rows[i].grade=g;rows[i].name=g;const f=GRADES.find(x=>x[0]===g);if(f)rows[i].price=f[1];render()}
+function addRow(cat){rows.push(blank(cat));render();window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"})}
+function delRow(i){rows.splice(i,1);render()}
+
+function calc(){
+  let labor=0,material=0,etc=0;
+  rows.forEach(r=>{const a=amount(r);if(r.cat==="labor")labor+=a;else if(r.cat==="material")material+=a;else etc+=a});
+  const sub=labor+material+etc;let supply,vatAmt,grand;
+  if(vat==="separate"){supply=sub;vatAmt=sub*0.1;grand=sub+vatAmt}
+  else if(vat==="included"){grand=sub;supply=sub/1.1;vatAmt=grand-supply}
+  else{supply=sub;vatAmt=0;grand=sub}
+  return{labor,material,etc,supply,vatAmt,grand};
+}
+function totals(){
+  const c=calc();
+  $("tLabor").textContent=won(c.labor);$("tMaterial").textContent=won(c.material);
+  $("tEtc").textContent=won(c.etc);$("tSupply").textContent=won(c.supply);
+  $("tVat").textContent=won(c.vatAmt);$("tGrand").textContent=won(c.grand);
+  $("stickyTotal").textContent=won(c.grand);
+}
+$("vatSeg").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;vat=b.dataset.v;
+  [...$("vatSeg").children].forEach(x=>x.classList.toggle("on",x===b));totals();save();
+});
+["client","company","project","date","manager","memo","place","worktime","workdesc","ot","basis","includes","settle"].forEach(id=>$(id).addEventListener("input",save));
+
+function save(){
+  try{localStorage.setItem("segyero-estimate",JSON.stringify({rows,qrows,vat,
+    client:$("client").value,company:$("company").value,project:$("project").value,
+    date:$("date").value,manager:$("manager").value,memo:$("memo").value,place:$("place").value,worktime:$("worktime").value,workdesc:$("workdesc").value,ot:$("ot").value,basis:$("basis").value,includes:$("includes").value,settle:$("settle").value}))}catch(e){}
+}
+function load(){
+  try{const s=JSON.parse(localStorage.getItem("segyero-estimate"));if(!s)return false;
+    rows=s.rows||[];qrows=s.qrows||[];vat=s.vat||"separate";
+    ["client","company","project","date","manager","memo","place","worktime","workdesc","ot","basis","includes","settle"].forEach(id=>{if(s[id])$(id).value=s[id]});
+    [...$("vatSeg").children].forEach(x=>x.classList.toggle("on",x.dataset.v===vat));
+    return rows.length>0}catch(e){return false}
+}
+function resetAll(){
+  if(!confirm("입력한 내용을 모두 지울까요?"))return;
+  localStorage.removeItem("segyero-estimate");
+  ["client","company","project","manager","memo","place","worktime","workdesc","ot"].forEach(id=>$(id).value="");
+  $("date").value=new Date().toISOString().slice(0,10);
+  rows=[blank("labor")];qrows=[blankQ()];render();renderQ();
+}
+function makePdf(){
+  const c=calc();
+  const trs=rows.map((r,i)=>{
+    const qty=r.cat==="labor"?`${r.people}명 × ${r.gongsu}일 = ${num(r.people)*num(r.gongsu)} MD`:`${r.qty} ${esc(r.unit)}`;
+    return`<tr><td>${i+1}</td><td>${CAT[r.cat]}</td><td>${esc(r.name)||"-"}</td><td>${esc(r.spec)||"-"}</td>
+    <td class="r">${qty}</td><td class="r">${won(num(r.price))}</td><td class="r">${won(amount(r))}</td></tr>`;
+  }).join("");
+  const mdTotal=rows.filter(r=>r.cat==="labor").reduce((a,r)=>a+num(r.people)*num(r.gongsu),0);
+  $("printArea").innerHTML=`
+    <h1>인 력 견 적 서</h1>
+    <div class="meta">
+      수신: <b>${esc($("client").value)||"-"}</b> 귀하<br>
+      발신: ${esc($("company").value)||"-"} &nbsp;|&nbsp; 담당자: ${esc($("manager").value)||"-"}<br>
+      일자: ${esc($("date").value)||"-"}<br>
+      프로젝트명: <b>${esc($("project").value)||"-"}</b>
+    </div>
+    <h3>1. 견적 개요</h3>
+    <div class="meta">
+      투입 장소: ${esc($("place").value)||"-"}<br>
+      작업 시간: ${esc($("worktime").value)||"-"}<br>
+      작업 내용: ${esc($("workdesc").value)||"-"}<br>
+      제출 단가 기준: ${esc($("basis").value)||"Man-day(인-일) 단가"}
+    </div>
+    <h3>2. 견적 금액</h3>
+    <table><tr><th>번호</th><th>구분</th><th>품명</th><th>규격</th><th>수량</th><th>단가</th><th>공급가액</th></tr>${trs}</table>
+    <table class="tot">
+      ${mdTotal?`<tr><td>총 Man-day</td><td class="r">${mdTotal} MD</td></tr>`:""}
+      <tr><td>소계 (공급가액)</td><td class="r">${won(c.supply)}</td></tr>
+      <tr><td>부가가치세 (VAT 10%)</td><td class="r">${won(c.vatAmt)}</td></tr>
+      <tr><td><b>총 견적금액</b></td><td class="r"><b>${won(c.grand)}</b></td></tr>
+    </table>
+    <h3>3. OT(연장근무) 단가 및 특약사항</h3>
+    <div class="meta">
+      ${$("ot").value?`연장근무(OT) 단가: 시간당 ${won(num($("ot").value))} / 인<br>`:""}
+      포함 항목: ${esc($("includes").value)}<br>
+      정산 조건: ${esc($("settle").value)}
+      ${$("memo").value?`<br>비고: ${esc($("memo").value)}`:""}
+    </div>
+    ${qrows.length?`<h3>물량산출 내역 (참고용)</h3><table><tr><th>공종</th><th>물량</th><th>품(인/단위)</th><th>인건비</th><th>자재비</th></tr>${qrows.map(q=>`<tr><td>${esc(q.name)} (${q.src})</td><td class="r">${q.qty} ${esc(q.unit)}</td><td class="r">${q.pum}</td><td class="r">${won(qLaborAmt(q))}</td><td class="r">${won(qMatAmt(q))}</td></tr>`).join("")}</table><div class="meta">본 견적은 참고용이며, 실제 단가는 현장 조건에 따라 달라질 수 있습니다.</div>`:""}
+    <div class="foot">전기 기술자, 전날 확정으로 보내드립니다.<br><b>세계로전기인력 1877-9153 / 010-3062-3535</b></div>`;
+  window.print();
+}
+
+
+// ===== 물량산출 =====
+// src:"품셈 확인" = 전기공사 표준품셈에서 확인한 값, "예시" = 수정해서 쓰는 예시값
+const TRADES=[
+ {name:"매입 콘센트 2P 15A 1구 설치",unit:"개",pum:0.065,mat:0,src:"품셈 확인"},
+ {name:"매입 콘센트 3P 15A 1구 설치",unit:"개",pum:0.08,mat:0,src:"품셈 확인"},
+ {name:"LED 등기구 설치 (55W 이하 직부등)",unit:"개",pum:0.254,mat:0,src:"품셈 확인"},
+ {name:"전선관 배관 (콘크리트 매입)",unit:"m",pum:0.02,mat:0,src:"예시"},
+ {name:"입선·배선 (옥내)",unit:"m",pum:0.01,mat:0,src:"예시"},
+ {name:"케이블 포설",unit:"m",pum:0.015,mat:0,src:"예시"},
+ {name:"판넬·분전반 결선",unit:"면",pum:1,mat:0,src:"예시"},
+ {name:"스위치 설치",unit:"개",pum:0.06,mat:0,src:"예시"},
+ {name:"조명기구 설치 (일반)",unit:"개",pum:0.15,mat:0,src:"예시"},
+ {name:"직접 입력",unit:"개",pum:0.1,mat:0,src:"예시"}
+];
+let qrows=[];
+function blankQ(t){t=t||TRADES[0];return{name:t.name,unit:t.unit,qty:1,pum:t.pum,wage:240000,mat:t.mat,src:t.src}}
+function qLaborAmt(q){return num(q.qty)*num(q.pum)*num(q.wage)}
+function qMatAmt(q){return num(q.qty)*num(q.mat)}
+function renderQ(){
+  const box=$("qrows");box.innerHTML="";
+  qrows.forEach((q,i)=>{
+    const d=document.createElement("div");d.className="row";
+    const opts=TRADES.map(t=>`<option ${t.name===q.name?"selected":""}>${t.name}</option>`).join("");
+    d.innerHTML=`<div class="row-top"><span class="src ${q.src==="예시"?"ex":""}">${q.src}</span>
+      <span class="amount">${won(qLaborAmt(q)+qMatAmt(q))}</span>
+      <button class="del" onclick="delQ(${i})">삭제</button></div>
+      <div class="grid">
+        <div class="full"><label>공종</label><select onchange="setTrade(${i},this.value)">${opts}</select></div>
+        <div class="full"><label>항목명 (수정 가능)</label><input value="${esc(q.name)}" onchange="setQ(${i},'name',this.value)"></div>
+        <div><label>물량 (수량)</label><input inputmode="decimal" value="${q.qty}" onchange="setQ(${i},'qty',this.value)"></div>
+        <div><label>단위</label><input value="${esc(q.unit)}" onchange="setQ(${i},'unit',this.value)"></div>
+        <div><label>품 (인/단위, 수정 가능)</label><input inputmode="decimal" value="${q.pum}" onchange="setQ(${i},'pum',this.value)"></div>
+        <div><label>노임단가 (원/인·일)</label><input inputmode="numeric" value="${q.wage}" onchange="setQ(${i},'wage',this.value)"></div>
+        <div class="full"><label>자재단가 (원/단위, 없으면 0)</label><input inputmode="numeric" value="${q.mat}" onchange="setQ(${i},'mat',this.value)"></div>
+      </div>
+      <p class="hint">인건비 ${won(qLaborAmt(q))} (총 ${(num(q.qty)*num(q.pum)).toFixed(3)}인) · 자재비 ${won(qMatAmt(q))}</p>`;
+    box.appendChild(d);
+  });
+  const l=qrows.reduce((a,q)=>a+qLaborAmt(q),0),m=qrows.reduce((a,q)=>a+qMatAmt(q),0);
+  $("qLabor").textContent=won(l);$("qMaterial").textContent=won(m);$("qTotal").textContent=won(l+m);
+  save();
+}
+function setQ(i,k,v){qrows[i][k]=v;renderQ()}
+function setTrade(i,name){const t=TRADES.find(x=>x.name===name);if(!t)return;const keep=qrows[i].qty;qrows[i]=blankQ(t);qrows[i].qty=keep;renderQ()}
+function addQ(){qrows.push(blankQ());renderQ()}
+function delQ(i){qrows.splice(i,1);renderQ()}
+function qToRows(){
+  const l=qrows.reduce((a,q)=>a+qLaborAmt(q),0),m=qrows.reduce((a,q)=>a+qMatAmt(q),0);
+  if(l<=0&&m<=0){alert("먼저 물량을 입력해 주세요.");return}
+  if(l>0)rows.push({cat:"etc",grade:"",name:"물량산출 인건비 (품셈 기준)",spec:qrows.map(q=>q.name+" "+q.qty+q.unit).join(", "),people:1,gongsu:1,qty:1,unit:"식",price:Math.round(l)});
+  if(m>0)rows.push({cat:"material",grade:"",name:"물량산출 자재비",spec:"",people:1,gongsu:1,qty:1,unit:"식",price:Math.round(m)});
+  render();alert("견적 항목에 반영했어요. 아래 합계를 확인하세요.");
+  setMode("both");$("directSection").scrollIntoView({behavior:"smooth"});
+}
+// 파일 업로드: CSV/텍스트만 자동 입력, PDF·사진은 미리보기, 그 외는 정직하게 안내. 서버 전송 없음.
+$("qtyFile").addEventListener("change",e=>{
+  const files=[...e.target.files];if(!files.length)return;
+  const msg=$("fileMsg"),prev=$("filePreview"),frame=$("filePreviewFrame"),list=$("fileList");
+  prev.style.display="none";frame.style.display="none";frame.removeAttribute("src");
+  list.innerHTML=files.map(f=>"<div>📄 "+esc(f.name)+" ("+Math.max(1,Math.round(f.size/1024))+"KB)</div>").join("");
+  const notes=[];let addedTotal=0,pending=0;
+  const finish=()=>{if(pending>0)return;
+    if(addedTotal){renderQ();notes.unshift(addedTotal+"개 항목을 읽어 표에 넣었어요. 품·단가를 확인하고 고쳐 쓰세요.");}
+    msg.textContent=notes.join(" ");
+  };
+  files.forEach(f=>{
+    if(f.type.startsWith("image/")){
+      prev.src=URL.createObjectURL(f);prev.style.display="block";
+      notes.push(f.name+": 사진 도면·시방서는 미리보기만 돼요. 자동 물량 추출은 안 되니 보면서 아래 항목을 직접 입력해 주세요.");return;
+    }
+    if(f.type==="application/pdf"||/\.pdf$/i.test(f.name)){
+      frame.src=URL.createObjectURL(f);frame.style.display="block";
+      notes.push(f.name+": PDF 도면·시방서는 미리보기만 돼요. 자동 물량 추출은 안 되니 보면서 아래 항목을 직접 입력해 주세요.");return;
+    }
+    if(/\.(xlsx|xls)$/i.test(f.name)){
+      notes.push(f.name+": 엑셀은 이 화면에서 바로 못 읽어요. 엑셀에서 CSV로 저장해서 올려주시거나 직접 입력해 주세요.");return;
+    }
+    if(!/\.(csv|txt)$/i.test(f.name)&&!f.type.startsWith("text/")){
+      notes.push(f.name+": 이 형식은 미리보기·자동 읽기가 안 돼요. 항목을 아래에서 직접 입력해 주세요.");return;
+    }
+    pending++;
+    const rd=new FileReader();
+    rd.onload=()=>{
+      const lines=String(rd.result).split(/\r?\n/).filter(x=>x.trim());
+      let added=0;
+      lines.forEach(line=>{
+        const cells=line.split(/[,\t;]/).map(x=>x.trim()).filter(Boolean);
+        if(cells.length<2)return;
+        const qtyCell=cells.find(c=>/^[0-9]+(\.[0-9]+)?$/.test(c.replace(/,/g,"")));
+        const nameCell=cells.find(c=>/[가-힣a-zA-Z]/.test(c)&&!/품명|항목|공종|수량|물량|단위|규격/.test(c));
+        if(!nameCell||qtyCell===undefined)return;
+        const t=TRADES.find(x=>nameCell.includes(x.name.split(" ")[1]||"___"))||TRADES[TRADES.length-1];
+        const q=blankQ(t);q.name=nameCell;q.qty=parseFloat(qtyCell.replace(/,/g,""));q.src="예시";
+        qrows.push(q);added++;
+      });
+      addedTotal+=added;
+      if(!added)notes.push(f.name+": 항목을 자동으로 못 읽었어요. 아래에서 직접 입력해 주세요.");
+      pending--;finish();
+    };
+    rd.onerror=()=>{notes.push(f.name+": 파일을 못 읽었어요.");pending--;finish();};
+    rd.readAsText(f);
+  });
+  finish();
+});
+// 견적 방식 탭
+function setMode(mode){
+  [...$("modeTabs").children].forEach(b=>b.classList.toggle("on",b.dataset.mode===mode));
+  $("qtySection").classList.toggle("hiddenSec",mode==="direct");
+  $("directSection").classList.toggle("hiddenSec",mode==="qty");
+}
+$("modeTabs").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;setMode(b.dataset.mode);
+  (b.dataset.mode==="direct"?$("directSection"):$("qtySection")).scrollIntoView({behavior:"smooth"});
+});
+// 업체정보 게이트
+function openGate(){
+  $("gCompany").value=$("company").value||$("gCompany").value;
+  $("gateModal").classList.add("open");
+}
+function closeGate(){$("gateModal").classList.remove("open")}
+function confirmGate(){
+  const c=$("gCompany").value.trim(),n=$("gName").value.trim(),ph=$("gPhone").value.trim();
+  if(!c||!n||!ph){$("gateMsg").textContent="업체명·담당자·연락처를 모두 입력해 주세요.";return}
+  if(!$("gAgree").checked){$("gateMsg").textContent="개인정보 수집·이용 동의에 체크해 주세요.";return}
+  $("gateMsg").textContent="";
+  if(!$("company").value)$("company").value=c;
+  if(!$("manager").value)$("manager").value=n+" "+ph;
+  save();closeGate();makePdf();
+}
+
+$("date").value=new Date().toISOString().slice(0,10);
+if(!load()){rows=[blank("labor"),blank("material")];qrows=[blankQ()]}
+if(!qrows.length)qrows=[blankQ()];
+render();renderQ();
+</script>
+</body>
+</html>
