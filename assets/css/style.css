@@ -74,6 +74,10 @@ button:focus-visible {
   margin-inline: auto;
 }
 
+.wrap--wide {
+  width: min(100% - 32px, 1080px);
+}
+
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -180,6 +184,28 @@ button:focus-visible {
 .site-nav a[aria-current="page"] {
   background: var(--accent);
   color: var(--accent-contrast);
+}
+
+.site-nav a.nav-call {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 14px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.site-nav a.nav-call:hover {
+  background: var(--accent);
+  filter: brightness(1.08);
+}
+
+@media (max-width: 640px) {
+  .site-nav a:not(.nav-call) {
+    display: none;
+  }
 }
 
 /* ---------- Main ---------- */
@@ -646,6 +672,106 @@ main {
 
 .footer-note {
   font-size: 0.8rem;
+}
+
+.footer-brand {
+  color: var(--text);
+  font-size: 0.92rem;
+}
+
+.footer-note a {
+  font-weight: 600;
+}
+
+.footer-note .meta-sep {
+  margin-inline: 4px;
+}
+
+/* ---------- 모바일 하단 전화 CTA 바 ---------- */
+.callbar {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  body {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .callbar {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 56px;
+    padding: 8px 16px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: #0b3d5c;
+    color: #ffffff;
+    box-shadow: 0 10px 28px rgba(4, 22, 38, 0.34);
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .callbar:hover,
+  .callbar:active {
+    text-decoration: none;
+  }
+
+  .callbar:active {
+    filter: brightness(0.94);
+  }
+
+  .callbar-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex: none;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.14);
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .callbar-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.25;
+  }
+
+  .callbar-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #b9d8ec;
+  }
+
+  .callbar-number {
+    font-size: 1.16rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .callbar-go {
+    margin-left: auto;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #cfe9f8;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 360px) {
+  .callbar-go {
+    display: none;
+  }
 }
 
 /* ---------- Small screens ---------- */

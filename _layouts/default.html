@@ -13,10 +13,10 @@
     {%- assign meta_desc = site.description -%}
   {%- endif -%}
   {%- if is_home -%}
-    <title>{{ site.title }}</title>
+    <title>{{ page.title | default: site.title }}</title>
   {%- else -%}
     <title>{{ page.title }} · {{ site.title }}</title>
-  {%- endif %}
+  {%- endif -%}
   <meta name="description" content="{{ meta_desc | escape }}">
   <meta name="theme-color" content="#0b5d7a">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
@@ -36,8 +36,11 @@
   <meta name="twitter:card" content="summary_large_image">
   {%- else -%}
   <meta name="twitter:card" content="summary">
-  {%- endif -%}
+  {%- endif %}
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  {%- if is_home %}
+  <link rel="stylesheet" href="{{ '/assets/css/landing.css' | relative_url }}">
+  {%- endif %}
   {%- if page.collection == 'posts' %}
   <script type="application/ld+json">
   {
@@ -51,6 +54,28 @@
     "inLanguage": "ko-KR",
     "author": { "@type": "Organization", "name": "세계로전기인력" },
     "publisher": { "@type": "Organization", "name": "세계로전기인력" }
+  }
+  </script>
+  {%- elsif is_home %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["EmploymentAgency", "LocalBusiness"],
+    "@id": "{{ '/' | absolute_url }}#organization",
+    "name": "세계로전기인력",
+    "legalName": "(주)세계로전기소방",
+    "description": "서울·경기·인천 전기공사 현장에 전공·준전공·조공·소방·통신·계장 기술자를 전날 확정으로 소개하는 정식 허가 유료직업소개소입니다.",
+    "telephone": "+82-1877-9153",
+    "url": "{{ '/' | absolute_url }}",
+    "sameAs": ["https://blog.naver.com/segero_junki"],
+    "foundingDate": "2016",
+    "areaServed": [
+      { "@type": "AdministrativeArea", "name": "서울특별시" },
+      { "@type": "AdministrativeArea", "name": "경기도" },
+      { "@type": "AdministrativeArea", "name": "인천광역시" }
+    ],
+    "knowsLanguage": "ko-KR",
+    "inLanguage": "ko-KR"
   }
   </script>
   {%- else %}
@@ -69,7 +94,7 @@
 <body>
   <a class="skip-link" href="#main">본문 바로가기</a>
   <header class="site-header">
-    <div class="wrap header-inner">
+    <div class="wrap wrap--wide header-inner">
       <a class="site-brand" href="{{ '/' | relative_url }}">
         <span class="brand-mark" aria-hidden="true">⚡</span>
         <span class="brand-text">
@@ -78,19 +103,35 @@
         </span>
       </a>
       <nav class="site-nav" aria-label="주 메뉴">
-        <a href="{{ '/' | relative_url }}"{% if is_home %} aria-current="page"{% endif %}>글</a>
-        <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>소개</a>
+        <a href="{{ '/' | relative_url }}#guides">실무 가이드</a>
+        <a href="{{ '/' | relative_url }}#contact">회사 정보</a>
+        <a class="nav-call" href="tel:1877-9153" aria-label="전화 상담 1877-9153"><span aria-hidden="true">📞</span> 1877-9153</a>
       </nav>
     </div>
   </header>
-  <main id="main" class="wrap">
+  <main id="main" class="wrap{% if is_home %} wrap--wide{% endif %}">
     {{ content }}
   </main>
   <footer class="site-footer">
-    <div class="wrap">
-      <p>© {{ site.time | date: "%Y" }} 세계로전기인력 · 현장에서 바로 쓰는 전기 실무 노트</p>
-      <p class="footer-note">이 블로그는 GitHub Pages 시험 운영 중입니다.</p>
+    <div class="wrap wrap--wide">
+      <p class="footer-brand"><strong>세계로전기인력</strong> · (주)세계로전기소방</p>
+      <p>서울 · 경기 · 인천 전기공사 현장 전문 인력 매칭 · 대표번호 <a href="tel:1877-9153">1877-9153</a></p>
+      <p class="footer-note">
+        <a href="https://blog.naver.com/segero_junki" target="_blank" rel="noopener">네이버 블로그</a>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <a href="{{ '/2026/12/26/company-introduction/' | relative_url }}">회사 소개</a>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <a href="{{ '/about/' | relative_url }}">블로그 소개</a>
+      </p>
     </div>
   </footer>
+  <a class="callbar" href="tel:1877-9153" aria-label="전화 상담 1877-9153 바로 걸기">
+    <span class="callbar-icon" aria-hidden="true">📞</span>
+    <span class="callbar-text">
+      <span class="callbar-label">전화 상담</span>
+      <strong class="callbar-number">1877-9153</strong>
+    </span>
+    <span class="callbar-go" aria-hidden="true">바로 연결 →</span>
+  </a>
 </body>
 </html>

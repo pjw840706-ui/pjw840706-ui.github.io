@@ -1,28 +1,193 @@
 ---
 layout: default
 ---
-<section class="hero">
-  <p class="eyebrow">GitHub Pages 시험 블로그</p>
-  <h1>현장에서 바로 쓰는<br>전기 실무 노트</h1>
-  <p class="hero-desc">{{ site.description }}</p>
+{%- assign about_url = '/2026/12/26/company-introduction/' | relative_url -%}
+{%- assign naver_url = 'https://blog.naver.com/segero_junki' -%}
+
+<section class="hero-landing" aria-labelledby="hero-title">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="hero-badge"><span class="hero-badge-dot" aria-hidden="true"></span>정식 허가 유료직업소개소 · 2014년 등록</p>
+      <h1 class="hero-title" id="hero-title">
+        서울·경기·인천<br>
+        전기공사 현장 전문 인력 매칭<br>
+        <span class="hero-title-brand">세계로전기인력</span>
+      </h1>
+      <p class="hero-specialties">전공 · 준전공 · 조공 · 소방 · 통신 · 계장</p>
+      <p class="hero-sub">정식 허가 유료직업소개소(2014년 등록) · 전날 확정 배치 원칙</p>
+      <div class="hero-actions">
+        <a class="hero-call" href="tel:1877-9153">
+          <span class="hero-call-label"><span aria-hidden="true">📞</span> 전화 상담</span>
+          <strong class="hero-call-number">1877-9153</strong>
+        </a>
+        <a class="hero-secondary" href="#guides">최신 실무 가이드 보기</a>
+      </div>
+      <p class="hero-note">업체 구인 상담과 기술자 구직 상담 모두 대표번호 한 곳으로 연결됩니다.</p>
+    </div>
+    <figure class="hero-media">
+      <img src="{{ '/assets/images/pumsem-vs-daily-wage-photo.jpg' | relative_url }}" alt="높은 천장 아래 고소작업차를 타고 천장 배관과 조명 공사를 진행하는 전기공사 현장" width="1200" height="900" fetchpriority="high">
+      <figcaption class="hero-photo-tag">전날 확정 배치 · 실제 전기공사 현장</figcaption>
+    </figure>
+  </div>
 </section>
 
-<section class="post-list" aria-label="글 목록">
-  <h2 class="section-title">최근 글</h2>
-  {% for post in site.posts %}
-  <article class="post-card">
-    <p class="post-meta">
-      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
-      {%- if post.tags.size > 0 %}
-      <span class="meta-sep" aria-hidden="true">·</span>
-      <span class="post-tags">{% for tag in post.tags %}<span class="tag">#{{ tag }}</span>{% endfor %}</span>
-      {%- endif %}
-    </p>
-    <h3 class="post-card-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-    <p class="post-excerpt">{{ post.excerpt | strip_html | normalize_whitespace | truncate: 140 }}</p>
-    <a class="read-more" href="{{ post.url | relative_url }}">글 읽기 →</a>
-  </article>
-  {% else %}
-  <p class="empty">아직 올라온 글이 없습니다.</p>
-  {% endfor %}
+<section class="trust" aria-label="신뢰 정보">
+  <ul class="trust-list">
+    <li class="trust-item">
+      <span class="trust-kicker">2014년 등록</span>
+      <span class="trust-desc">구로구 유료직업소개소 허가 운영 중</span>
+    </li>
+    <li class="trust-item">
+      <span class="trust-kicker">법인 10년</span>
+      <span class="trust-desc">(주)세계로전기소방 · 2016년 설립</span>
+    </li>
+    <li class="trust-item">
+      <span class="trust-kicker">전날 확정</span>
+      <span class="trust-desc">새벽 대기 없는 현장 배치 원칙</span>
+    </li>
+    <li class="trust-item">
+      <span class="trust-kicker">단일 대표번호</span>
+      <span class="trust-desc"><a href="tel:1877-9153">1877-9153</a></span>
+    </li>
+  </ul>
+</section>
+
+<section class="landing-section" id="services" aria-labelledby="services-title">
+  <div class="section-head">
+    <p class="section-eyebrow">이용 안내</p>
+    <h2 class="section-h2" id="services-title">업체는 인원을, 기술자는 일자리를</h2>
+    <p class="section-lead">전화 한 통으로 상담을 시작하세요. 업체(구인)와 기술자(구직) 모두 같은 대표번호로 연결됩니다.</p>
+  </div>
+  <div class="service-grid">
+    <article class="service-card">
+      <span class="service-icon" aria-hidden="true">🏢</span>
+      <p class="service-role">업체 · 구인 담당자</p>
+      <h3 class="service-title">업체(구인) 문의</h3>
+      <ul class="service-list">
+        <li>전기 현장을 아는 담당자가 공정·인원 조건에 맞춰 상담</li>
+        <li>사업자 확인 기반 거래</li>
+        <li>노무비명세서 지원</li>
+      </ul>
+      <a class="service-call" href="tel:1877-9153">업체 문의 전화 <strong>1877-9153</strong></a>
+    </article>
+    <article class="service-card">
+      <span class="service-icon" aria-hidden="true">👷</span>
+      <p class="service-role">기술자 · 구직자</p>
+      <h3 class="service-title">기술자(구직) 안내</h3>
+      <ul class="service-list">
+        <li>최초 1회 구직 등록 후 전날 현장 확정 안내</li>
+        <li>임금체불 적극 대응</li>
+        <li>재직증명서·소득확인서 발급 지원</li>
+      </ul>
+      <a class="service-call" href="tel:1877-9153">구직 상담 전화 <strong>1877-9153</strong></a>
+    </article>
+  </div>
+</section>
+
+<section class="landing-section" id="principles" aria-labelledby="principles-title">
+  <div class="section-head">
+    <p class="section-eyebrow">운영 원칙</p>
+    <h2 class="section-h2" id="principles-title">세계로전기인력이 지키는 네 가지</h2>
+  </div>
+  <ol class="principle-grid">
+    <li class="principle-card">
+      <span class="principle-num" aria-hidden="true">01</span>
+      <h3 class="principle-title">정식 허가 운영</h3>
+      <p class="principle-desc">구로구 유료직업소개소 허가를 받은 정식 인력소입니다. 무허가 알선은 하지 않습니다.</p>
+    </li>
+    <li class="principle-card">
+      <span class="principle-num" aria-hidden="true">02</span>
+      <h3 class="principle-title">임금체불 적극 대응</h3>
+      <p class="principle-desc">사업자 확인 기반 거래. 임금체불이 발생하면 근로자와 협의해 민·형사상 절차를 지원합니다.</p>
+    </li>
+    <li class="principle-card">
+      <span class="principle-num" aria-hidden="true">03</span>
+      <h3 class="principle-title">현장 중심 맞춤 배치</h3>
+      <p class="principle-desc">전공·준전공·조공 직급을 구분해 현장 공정과 인원 조건에 맞게 배치합니다.</p>
+    </li>
+    <li class="principle-card">
+      <span class="principle-num" aria-hidden="true">04</span>
+      <h3 class="principle-title">실무 노하우 공유</h3>
+      <p class="principle-desc">12년 업력의 현장 노하우를 전기 현장 실무 가이드로 정리해 블로그에 공유합니다.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="landing-section" id="contact" aria-labelledby="contact-title">
+  <div class="nap-card">
+    <div class="nap-main">
+      <p class="section-eyebrow">공식 정보</p>
+      <h2 class="section-h2" id="contact-title">공식 채널 · 기본 정보</h2>
+      <p class="section-lead">상호·대표번호·공식 채널을 하나로 통일해 안내합니다. 전화 상담은 대표번호로 연결됩니다.</p>
+      <a class="nap-call" href="tel:1877-9153"><span aria-hidden="true">📞</span> 대표번호 1877-9153</a>
+    </div>
+    <dl class="nap-list">
+      <div class="nap-row">
+        <dt>상호</dt>
+        <dd><strong>세계로전기인력</strong> <span class="nap-sub">(주)세계로전기소방)</span></dd>
+      </div>
+      <div class="nap-row">
+        <dt>대표번호</dt>
+        <dd><a href="tel:1877-9153">1877-9153</a></dd>
+      </div>
+      <div class="nap-row">
+        <dt>활동 지역</dt>
+        <dd>서울 · 경기 · 인천</dd>
+      </div>
+      <div class="nap-row">
+        <dt>업무 분야</dt>
+        <dd>전공 · 준전공 · 조공 · 소방 · 통신 · 계장</dd>
+      </div>
+      <div class="nap-row">
+        <dt>공식 네이버 블로그</dt>
+        <dd><a href="{{ naver_url }}" target="_blank" rel="noopener">{{ naver_url }}</a></dd>
+      </div>
+      <div class="nap-row">
+        <dt>회사 소개 상세</dt>
+        <dd><a href="{{ about_url }}">세계로전기인력 회사소개 글 보기 →</a></dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="landing-section" id="guides" aria-labelledby="guides-title">
+  <div class="section-head">
+    <p class="section-eyebrow">현장 실무 가이드</p>
+    <h2 class="section-h2" id="guides-title">최신 현장 실무 가이드</h2>
+    <p class="section-lead">전기공사 현장에서 바로 쓰는 안전·공구·작업·임금 체크리스트를 정리합니다.</p>
+  </div>
+  <div class="guide-grid">
+    {% for post in site.posts %}
+    <article class="guide-card">
+      <a class="guide-thumb" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
+        {%- if post.image -%}
+        <img src="{{ post.image | relative_url }}" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        {%- else -%}
+        <img src="{{ '/assets/images/guide-default-card.svg' | relative_url }}" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        {%- endif -%}
+      </a>
+      <div class="guide-body">
+        <p class="guide-meta">
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+          {%- if post.tags.size > 0 %}
+          <span class="meta-sep" aria-hidden="true">·</span>
+          <span class="guide-tag">#{{ post.tags.first }}</span>
+          {%- endif %}
+        </p>
+        <h3 class="guide-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+        <p class="guide-desc">{{ post.description | default: post.excerpt | strip_html | normalize_whitespace | truncate: 96 }}</p>
+        <a class="guide-more" href="{{ post.url | relative_url }}">글 읽기 →</a>
+      </div>
+    </article>
+    {% else %}
+    <p class="empty">아직 올라온 글이 없습니다.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="closing-cta" aria-labelledby="closing-title">
+  <p class="closing-kicker">전화 상담 1877-9153</p>
+  <h2 class="closing-title" id="closing-title">업체 구인도, 기술자 구직도<br>대표번호 하나로 상담합니다</h2>
+  <a class="closing-call" href="tel:1877-9153"><span aria-hidden="true">📞</span> 1877-9153 바로 전화</a>
+  <p class="closing-note">서울 · 경기 · 인천 전기공사 현장 · 세계로전기인력</p>
 </section>
