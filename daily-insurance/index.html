@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>일용직 4대보험 계산기 (2026년 1월 기준) | 세계로전기인력</title>
+<meta name="description" content="일당만 입력하면 원천세·지방소득세·고용보험·국민연금·건강보험·장기요양보험 공제와 실수령액, 월 누적 예상액을 바로 계산합니다. 2026년 1월 요율 기준 일용직 4대보험 계산기.">
+<link rel="canonical" href="https://pjw840706-ui.github.io/daily-insurance/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pjw840706-ui.github.io/daily-insurance/">
+<meta property="og:site_name" content="세계로전기인력">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="일용직 4대보험 계산기 (2026년 1월 기준) | 세계로전기인력">
+<meta property="og:description" content="일당 넣고 실수령액 바로 확인. 원천세·고용보험·국민연금·건강보험·장기요양 공제 계산과 100,000~405,000원 조견표.">
+<meta name="theme-color" content="#0B1426">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{
+  --navy:#0B1426;--navy2:#101c34;--card:#12203A;--field:#0d1930;--line:#24365E;--line2:#2f4474;
+  --ink:#f2f5fb;--sub:#a9b7d4;--mute:#7f8fb0;--orange:#F97316;--orange2:#FDBA74;--orange3:#ff9a4d;
+  --warn:#fbbf24;--ok:#3ddc84;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#060d1a,var(--navy) 240px,#0c172c);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,-apple-system,sans-serif;word-break:keep-all;padding-bottom:112px}
+.wrap{max-width:780px;margin:auto;padding:0 14px}
+a{color:inherit}
+
+/* 상단 바 */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 0 4px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:900;font-size:16px;letter-spacing:-.2px}
+.brand .dot{width:10px;height:10px;border-radius:3px;background:var(--orange);display:inline-block}
+.topcall{display:inline-flex;align-items:center;gap:6px;background:var(--orange);color:#1a0e02;font-weight:900;font-size:14px;text-decoration:none;padding:8px 13px;border-radius:999px;white-space:nowrap}
+.topcall:active{background:var(--orange3)}
+
+/* 헤더 */
+header.hero{padding:14px 0 4px}
+.badge{display:inline-block;background:rgba(249,115,22,.16);border:1px solid rgba(249,115,22,.55);color:var(--orange2);font-weight:900;font-size:12.5px;padding:4px 11px;border-radius:999px;letter-spacing:.2px}
+h1{font-size:31px;line-height:1.2;margin:12px 0 6px;font-weight:900;letter-spacing:-.8px}
+h1 em{color:var(--orange);font-style:normal}
+.lead{color:var(--sub);margin:0;font-size:15px}
+
+/* 카드 */
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 10px 26px rgba(0,0,0,.28)}
+.card h2{font-size:18px;margin:0 0 12px;font-weight:900;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h2 .step{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:8px;background:var(--orange);color:#1a0e02;font-size:13px;font-weight:900;flex:none}
+.card h2 em{color:var(--orange2);font-style:normal}
+.card h2 small{color:var(--mute);font-weight:700;font-size:12.5px;margin-left:auto}
+
+label{display:block;font-size:13px;color:var(--sub);font-weight:700;margin-bottom:5px}
+input,button{font-family:inherit}
+.inputwrap{position:relative}
+.inputwrap input{width:100%;background:var(--field);border:1.5px solid var(--line2);color:var(--ink);border-radius:14px;padding:16px 44px 16px 14px;font:inherit;font-size:26px;font-weight:900;letter-spacing:-.3px;text-align:right;font-variant-numeric:tabular-nums}
+.inputwrap input:focus{outline:2px solid var(--orange);border-color:transparent}
+.inputwrap .unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--sub);font-weight:700;font-size:16px;pointer-events:none}
+
+.quick{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:10px}
+.quick button{background:var(--field);border:1px solid var(--line);color:var(--sub);border-radius:11px;padding:10px 2px;font-size:14px;font-weight:900;cursor:pointer;white-space:nowrap}
+.quick button.on{background:var(--orange);border-color:var(--orange);color:#1a0e02}
+.quick button:active{background:#23408a}
+
+.row2{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+@media(min-width:560px){.row2{grid-template-columns:1fr 1fr;align-items:end}}
+.stepper{display:flex;align-items:center;gap:6px}
+.stepper button{width:48px;height:50px;flex:none;border-radius:12px;border:1px solid var(--line2);background:var(--field);color:var(--ink);font-size:22px;font-weight:900;cursor:pointer;line-height:1}
+.stepper button:active{background:#23408a}
+.stepper input{flex:1;min-width:0;height:50px;text-align:center;background:var(--field);border:1.5px solid var(--line2);color:var(--ink);border-radius:12px;font:inherit;font-size:21px;font-weight:900;font-variant-numeric:tabular-nums;-moz-appearance:textfield}
+.stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.stepper input:focus{outline:2px solid var(--orange);border-color:transparent}
+.stepper .dunit{color:var(--sub);font-weight:700;font-size:15px;margin-left:2px}
+
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{background:var(--field);border:1.5px solid var(--line);color:var(--sub);border-radius:12px;padding:13px 6px;font-size:15.5px;font-weight:900;cursor:pointer;line-height:1.25}
+.seg button small{display:block;font-size:11.5px;font-weight:700;color:var(--mute)}
+.seg button.on{background:var(--orange);border-color:var(--orange);color:#1a0e02}
+.seg button.on small{color:#5a2c05}
+
+.hint{color:var(--mute);font-size:12.5px;line-height:1.5;margin:10px 0 0}
+.hint b{color:var(--sub)}
+.warnline{display:none;margin:10px 0 0;padding:9px 11px;border-radius:11px;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.35);color:#fde68a;font-size:12.5px;font-weight:700;line-height:1.5}
+.warnline.show{display:block}
+
+/* 결과 */
+.result{border-color:rgba(249,115,22,.5);background:linear-gradient(180deg,#1a2438,#12203a 60%)}
+.res-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.tag{font-size:12px;font-weight:900;padding:4px 10px;border-radius:999px;background:#1d3568;color:#cfe0ff;white-space:nowrap}
+.tag.o8{background:var(--orange);color:#1a0e02}
+.res-sub{color:var(--sub);font-size:13px;font-weight:700}
+.netbox{text-align:center;padding:6px 0 12px;border-bottom:1px dashed var(--line2)}
+.netbox small{display:block;color:var(--sub);font-size:13.5px;font-weight:700}
+.netbox b{display:block;font-size:38px;font-weight:900;color:var(--orange2);letter-spacing:-1px;line-height:1.15;font-variant-numeric:tabular-nums;margin-top:2px}
+.netbox span{display:block;color:var(--mute);font-size:12.5px;margin-top:3px}
+.items{list-style:none;margin:6px 0 0;padding:0}
+.items li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 2px;border-bottom:1px solid rgba(36,54,94,.65);font-size:15px}
+.items li:last-child{border-bottom:0}
+.items li span{color:var(--sub)}
+.items li span small{color:var(--mute);font-size:11.5px;font-weight:700;margin-left:4px}
+.items li b{font-weight:900;font-variant-numeric:tabular-nums}
+.items li.off span,.items li.off b{color:#5f6f90}
+.items li.off b{font-size:12.5px;font-weight:700}
+.items li.total{border-top:1.5px solid var(--line2);margin-top:2px;padding-top:11px}
+.items li.total span{color:var(--ink);font-weight:900}
+.items li.total b{color:#ffb37a;font-size:17px}
+.items li.netline span{color:var(--ink);font-weight:900}
+.items li.netline b{color:var(--orange2);font-size:19px}
+
+/* 월 누적 */
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.mgrid div{background:var(--field);border:1px solid var(--line);border-radius:13px;padding:11px 12px}
+.mgrid div.wide{grid-column:1/-1;border-color:rgba(249,115,22,.45)}
+.mgrid small{display:block;color:var(--sub);font-size:12.5px;font-weight:700}
+.mgrid b{display:block;font-size:19px;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums;margin-top:2px;letter-spacing:-.3px}
+.mgrid div.wide b{color:var(--orange2);font-size:24px}
+.mgrid span{display:block;color:var(--mute);font-size:11.5px;margin-top:2px}
+
+/* 요율 */
+.rates{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rates li{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.rates li span{display:block;color:var(--sub);font-size:12.5px;font-weight:700}
+.rates li b{display:block;font-size:16px;font-weight:900;color:var(--ink);margin-top:1px}
+.rates li b i{font-style:normal;color:var(--orange2);font-size:12px;font-weight:700;margin-left:3px}
+.rates li.full{grid-column:1/-1}
+
+/* 조견표 */
+.searchrow{display:flex;gap:8px}
+.searchrow input{flex:1;background:var(--field);border:1.5px solid var(--line2);color:var(--ink);border-radius:12px;padding:12px 13px;font:inherit;font-size:15.5px;-webkit-appearance:none}
+.searchrow input:focus{outline:2px solid var(--orange);border-color:transparent}
+.searchrow button{flex:none;background:var(--field);border:1px solid var(--line2);color:var(--sub);border-radius:12px;padding:0 14px;font-size:13.5px;font-weight:900;cursor:pointer}
+.tblwrap{margin-top:11px;overflow:auto;max-height:560px;border:1px solid var(--line);border-radius:14px;-webkit-overflow-scrolling:touch;background:var(--field)}
+table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid rgba(36,54,94,.75)}
+thead th{position:sticky;top:0;z-index:2;background:#16294d;color:#cfe0ff;font-size:11.5px;font-weight:900;line-height:1.25;padding:7px 10px;border-bottom:1px solid var(--line2)}
+thead th small{display:block;font-size:10px;font-weight:700;color:#8fa8d8}
+tbody td:first-child,thead th:first-child{position:sticky;left:0;z-index:1;background:#101f3c;text-align:left;font-weight:900}
+thead th:first-child{z-index:3}
+tbody td:nth-child(5),tbody td:nth-child(9){background:#16284b;color:var(--orange2);font-weight:900}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:#1a2c52}
+tbody tr.near td{background:#3d2a12;color:#ffe6cc}
+tbody tr.near td:first-child{background:#593a14;color:#fff}
+tbody tr.near td:nth-child(5),tbody tr.near td:nth-child(9){background:#6b3f10;color:#ffd8ad}
+tbody tr.near td:first-child::before{content:"▶ ";color:var(--orange)}
+thead th:nth-child(5),thead th:nth-child(9){color:var(--orange2)}
+.note{margin-top:10px;padding:11px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--sub);font-size:12.5px;line-height:1.55}
+.note b{color:var(--ink)}
+
+/* 푸터 */
+footer{margin:22px 0 8px;text-align:center;color:var(--sub);font-size:14px;line-height:1.7}
+footer .fcomp{font-size:16px;font-weight:900;color:var(--ink)}
+footer .fcomp span{color:var(--c-orange, #F97316)}
+footer .fbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0 10px}
+footer .fbtns a{text-decoration:none;font-weight:900;border-radius:999px;padding:11px 18px;font-size:15px}
+footer .fbtns a.call{background:var(--orange);color:#1a0e02}
+footer .fbtns a.home{background:var(--field);border:1px solid var(--line2);color:var(--ink)}
+
+/* 하단 고정 CTA */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(8,14,28,.96);border-top:1px solid var(--line2);padding:10px 14px calc(10px + env(safe-area-inset-bottom));backdrop-filter:blur(8px)}
+.sticky-in{max-width:780px;margin:auto;display:flex;gap:10px;align-items:center}
+.sticky .sum{flex:1;min-width:0}
+.sticky .sum small{display:block;color:var(--sub);font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sticky .sum b{font-size:21px;color:var(--orange2);font-variant-numeric:tabular-nums}
+.sticky .callbtn{flex:none;display:inline-flex;align-items:center;gap:6px;background:var(--orange);color:#1a0e02;font-weight:900;font-size:17px;text-decoration:none;border-radius:13px;padding:12px 16px;white-space:nowrap}
+.sticky .callbtn:active{background:var(--orange3)}
+
+@media(max-width:420px){
+  h1{font-size:27px}
+  .netbox b{font-size:33px}
+  .quick{grid-template-columns:repeat(3,1fr)}
+  .rates{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <a class="brand" href="https://pjw840706-ui.github.io/"><span class="dot"></span>세계로전기인력</a>
+    <a class="topcall" href="tel:18779153">📞 1877-9153</a>
+  </div>
+
+  <header class="hero">
+    <span class="badge">2026년 1월 요율 기준</span>
+    <h1>일용직 <em>4대보험</em> 계산기</h1>
+    <p class="lead">하루 일당만 넣으면 원천세·고용보험·국민연금·건강보험 공제와 실수령액이 바로 계산됩니다.</p>
+  </header>
+
+  <!-- 1. 일당 · 근무일수 · 구분 -->
+  <section class="card" id="inputCard">
+    <h2><span class="step">1</span>일당 <em>입력</em></h2>
+    <label for="daily">하루 일당 (원)</label>
+    <div class="inputwrap">
+      <input id="daily" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="200,000" aria-label="하루 일당 (원)">
+      <span class="unit">원</span>
+    </div>
+    <div class="quick" id="quick" role="group" aria-label="빠른 금액 선택">
+      <button type="button" data-v="150000">15만</button>
+      <button type="button" data-v="180000">18만</button>
+      <button type="button" data-v="200000">20만</button>
+      <button type="button" data-v="220000">22만</button>
+      <button type="button" data-v="250000">25만</button>
+      <button type="button" data-v="300000">30만</button>
+    </div>
+
+    <div class="row2">
+      <div>
+        <label for="days">근무일수 (1~31일)</label>
+        <div class="stepper">
+          <button type="button" id="dMinus" aria-label="근무일수 하루 줄이기">−</button>
+          <input id="days" type="number" min="1" max="31" step="1" value="8" inputmode="numeric" aria-label="근무일수">
+          <button type="button" id="dPlus" aria-label="근무일수 하루 늘리기">+</button>
+          <span class="dunit">일</span>
+        </div>
+      </div>
+      <div>
+        <label id="modeLabel">공제 구분</label>
+        <div class="seg" id="mode" role="group" aria-labelledby="modeLabel">
+          <button type="button" data-mode="u8" class="on" aria-pressed="true">8일 미만<small>원천세·지방세·고용</small></button>
+          <button type="button" data-mode="o8" aria-pressed="false">8일 이상<small>+ 국민연금·건강·장기요양</small></button>
+        </div>
+      </div>
+    </div>
+    <p class="hint" id="modeHint"></p>
+    <p class="warnline" id="daysWarn"></p>
+  </section>
+
+  <!-- 2. 결과 -->
+  <section class="card result" id="resultCard" aria-live="polite">
+    <div class="res-head">
+      <span class="tag" id="modeTag">8일 미만 기준</span>
+      <span class="res-sub" id="resSub">일당 200,000원</span>
+    </div>
+    <div class="netbox">
+      <small>하루 실수령액 (일당 − 공제 합계)</small>
+      <b id="netPay">0원</b>
+      <span id="netFormula"></span>
+    </div>
+    <ul class="items">
+      <li id="liIncome"><span>원천세 <small>소득세 · 15만원 초과분 2.7%</small></span><b id="vIncome">0원</b></li>
+      <li id="liLocal"><span>지방소득세 <small>원천세의 10%</small></span><b id="vLocal">0원</b></li>
+      <li id="liEmp"><span>고용보험 <small>일당의 0.9%</small></span><b id="vEmp">0원</b></li>
+      <li id="liPension"><span>국민연금 <small>일당의 4.75%</small></span><b id="vPension">0원</b></li>
+      <li id="liHealth"><span>건강보험 <small>일당의 3.595%</small></span><b id="vHealth">0원</b></li>
+      <li id="liLtc"><span>장기요양보험 <small>건강보험의 13.14%</small></span><b id="vLtc">0원</b></li>
+      <li class="total" id="liTotal"><span>공제 합계</span><b id="vTotal">0원</b></li>
+      <li class="netline"><span>실수령액</span><b id="vNet">0원</b></li>
+    </ul>
+  </section>
+
+  <!-- 3. 월 누적 -->
+  <section class="card" id="monthCard">
+    <h2><span class="step">2</span>월 누적 <em>예상</em> <small id="mDays">근무 8일 기준</small></h2>
+    <div class="mgrid">
+      <div><small>예상 월 급여</small><b id="mGross">0원</b><span>일당 × 근무일수</span></div>
+      <div><small>예상 월 공제 합계</small><b id="mDeduct">0원</b><span>공제 합계 × 근무일수</span></div>
+      <div class="wide"><small>예상 월 실수령액</small><b id="mNet">0원</b><span>월 급여 − 월 공제 합계</span></div>
+    </div>
+    <p class="hint" id="monthHint">월 누적은 하루 공제액을 근무일수만큼 곱한 참고값입니다. 실제 4대보험은 월 합산·공단 고지 기준에 따라 달라질 수 있습니다.</p>
+  </section>
+
+  <!-- 4. 적용 요율 -->
+  <section class="card" id="rateCard">
+    <h2>적용 요율 <em>2026년 1월</em></h2>
+    <ul class="rates">
+      <li><span>원천세 (소득세)</span><b>2.7% <i>일당 15만원 초과분</i></b></li>
+      <li><span>지방소득세</span><b>10% <i>원천세의 10%</i></b></li>
+      <li><span>고용보험</span><b>0.9% <i>일당 기준</i></b></li>
+      <li><span>국민연금 <i>8일 이상</i></span><b>4.75% <i>본인 부담</i></b></li>
+      <li><span>건강보험 <i>8일 이상</i></span><b>3.595% <i>본인 부담</i></b></li>
+      <li><span>장기요양보험 <i>8일 이상</i></span><b>13.14% <i>건강보험의 13.14%</i></b></li>
+    </ul>
+    <p class="hint">국민연금·건강보험·장기요양보험은 <b>월 8일 이상 근무(현장 월 220만원 이하 기준)</b>일 때 추가로 공제됩니다. 각 항목은 원 단위에서 사사오입(반올림)하고, 합계는 반올림 전 금액을 모두 더한 뒤 원 단위로 반올림합니다.</p>
+  </section>
+
+  <!-- 5. 조견표 -->
+  <section class="card" id="tableCard">
+    <h2>한눈에 보는 <em>조견표</em> <small>100,000 ~ 405,000원</small></h2>
+    <div class="searchrow">
+      <input id="q" type="search" inputmode="numeric" autocomplete="off" placeholder="금액 검색 (예: 200000, 25만)" aria-label="조견표 금액 검색">
+      <button type="button" id="qClear">전체</button>
+    </div>
+    <p class="hint">표를 누르면 그 금액이 위 계산기에 바로 들어가요. 지금 계산 중인 일당과 가까운 행은 자동으로 강조됩니다. 표는 좌우로 넘겨서 보세요.</p>
+    <div class="tblwrap" id="tblwrap">
+      <table id="tbl">
+        <thead>
+          <tr>
+            <th>일당<small>원</small></th>
+            <th>원천세<small>2.7%</small></th>
+            <th>지방세<small>10%</small></th>
+            <th>고용보험<small>0.9%</small></th>
+            <th>8일미만<small>합계</small></th>
+            <th>국민연금<small>4.75%</small></th>
+            <th>건강보험<small>3.595%</small></th>
+            <th>장기요양<small>13.14%</small></th>
+            <th>8일이상<small>합계</small></th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <p class="hint" id="noResult" hidden>검색 결과가 없습니다. 숫자만 넣어 보세요 (예: 200000 또는 25만).</p>
+    <div class="note" id="notice"><b>참고 안내</b> — 2026년 1월 요율 기준 참고용 계산기입니다. 실제 원천징수·4대보험 신고·절사(원단위 처리)는 현장·공단 기준에 따라 소액 차이가 있을 수 있습니다.</div>
+  </section>
+
+  <footer>
+    <div class="fcomp">세계로전기인력 · (주)세계로전기소방</div>
+    <div class="fbtns">
+      <a class="call" href="tel:18779153">📞 전화 상담 1877-9153</a>
+      <a class="home" href="https://pjw840706-ui.github.io/">세계로전기인력 홈으로</a>
+    </div>
+    <div style="font-size:12.5px;color:var(--mute)">전기공사 현장 인력 상담 · 전날 확정으로 보내드립니다.</div>
+  </footer>
+
+</div>
+
+<div class="sticky">
+  <div class="sticky-in">
+    <div class="sum">
+      <small id="stickyLabel">하루 실수령액 · 8일 미만</small>
+      <b id="stickyNet">0원</b>
+    </div>
+    <a class="callbtn" href="tel:18779153">📞 1877-9153</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var SCALE = 1e9;
+  function roundHalfUp(x){ return Math.floor((x + SCALE/2) / SCALE); }
+  function num(v){ return parseInt(String(v).replace(/[^0-9]/g,""),10) || 0; }
+  function fmt(v){ return Math.round(v).toLocaleString("ko-KR"); }
+  function won(v){ return fmt(v) + "원"; }
+
+  // 요율(2026년 1월 기준) — 1e-9원 단위 정수로 계산해 부동소수 오차를 없앤다.
+  // 원천세 = (일당-150000)*0.027, 지방세 = 원천세*0.1, 고용 0.009,
+  // 국민연금 0.0475, 건강 0.03595, 장기요양 = 건강*0.1314
+  function calc(d){
+    var base = Math.max(0, d - 150000);
+    var rIncome  = base * 27000000;   // 0.027
+    var rLocal   = base * 2700000;    // 0.0027 (= 원천세의 10%)
+    var rEmp     = d * 9000000;       // 0.009
+    var rPension = d * 47500000;      // 0.0475
+    var rHealth  = d * 35950000;      // 0.03595
+    var rLtc     = d * 4723830;       // 0.03595 * 0.1314
+    var under8   = rIncome + rLocal + rEmp;
+    var over8    = under8 + rPension + rHealth + rLtc;
+    return {
+      income : roundHalfUp(rIncome),
+      local  : roundHalfUp(rLocal),
+      emp    : roundHalfUp(rEmp),
+      pension: roundHalfUp(rPension),
+      health : roundHalfUp(rHealth),
+      ltc    : roundHalfUp(rLtc),
+      under8 : roundHalfUp(under8),
+      over8  : roundHalfUp(over8)
+    };
+  }
+
+  var $ = function(id){ return document.getElementById(id); };
+  var dailyEl = $("daily"), daysEl = $("days"), qEl = $("q");
+  var state = { daily: 200000, days: 8, mode: "u8", query: "" };
+
+  // ---- 입력 처리 ----
+  function setDaily(v, fromInput){
+    v = Math.max(0, Math.min(999999999, Math.round(v)));
+    state.daily = v;
+    if(!fromInput) dailyEl.value = v ? fmt(v) : "";
+    render();
+  }
+  dailyEl.addEventListener("input", function(){
+    var raw = dailyEl.value.replace(/[^0-9]/g, "");
+    if(raw.length > 9) raw = raw.slice(0,9);
+    var v = parseInt(raw,10) || 0;
+    dailyEl.value = v ? fmt(v) : "";
+    state.daily = v;
+    render();
+  });
+  dailyEl.addEventListener("focus", function(){ this.select(); });
+  dailyEl.addEventListener("blur", function(){ dailyEl.value = state.daily ? fmt(state.daily) : ""; });
+
+  $("quick").addEventListener("click", function(e){
+    var b = e.target.closest("button"); if(!b) return;
+    setDaily(parseInt(b.dataset.v,10), false);
+  });
+
+  function clampDays(v){
+    v = parseInt(v,10);
+    if(isNaN(v)) v = 1;
+    return Math.max(1, Math.min(31, v));
+  }
+  function setDays(v){ state.days = clampDays(v); daysEl.value = state.days; render(); }
+  daysEl.addEventListener("input", function(){ state.days = clampDays(daysEl.value); render(); });
+  daysEl.addEventListener("change", function(){ setDays(daysEl.value); });
+  $("dMinus").addEventListener("click", function(){ setDays(state.days - 1); });
+  $("dPlus").addEventListener("click", function(){ setDays(state.days + 1); });
+
+  $("mode").addEventListener("click", function(e){
+    var b = e.target.closest("button"); if(!b) return;
+    state.mode = b.dataset.mode;
+    render();
+  });
+
+  // ---- 조견표 ----
+  var ROWS = [];
+  (function buildRows(){
+    var extras = [187000]; // 사진 조견표에 끼워진 187,000원 행도 그대로 포함
+    var grid = [];
+    for(var d = 100000; d <= 405000; d += 5000) grid.push(d);
+    extras.forEach(function(x){ if(grid.indexOf(x) === -1) grid.push(x); });
+    grid.sort(function(a,b){ return a-b; });
+    ROWS = grid.map(function(d){ var c = calc(d); c.daily = d; return c; });
+  })();
+
+  function renderTable(){
+    var q = state.query;
+    var qDigits = q.replace(/[^0-9]/g, "");
+    var qMan = q.indexOf("만") !== -1 && qDigits.length > 0;
+    var qVal = qMan ? parseInt(qDigits,10) * 10000 : null;
+
+    // 현재 일당과 가장 가까운 행
+    var nearIdx = 0, nearDiff = Infinity;
+    for(var i=0;i<ROWS.length;i++){
+      var diff = Math.abs(ROWS[i].daily - state.daily);
+      if(diff < nearDiff){ nearDiff = diff; nearIdx = i; }
+    }
+
+    var html = [];
+    var shown = 0;
+    for(var r=0; r<ROWS.length; r++){
+      var row = ROWS[r];
+      var visible = true;
+      if(qDigits){
+        // "25만" 처럼 넣으면 그 금액만, 숫자만 넣으면 금액 문자열 부분일치
+        visible = qMan ? (row.daily === qVal) : (String(row.daily).indexOf(qDigits) !== -1);
+      }
+      if(!visible) continue;
+      shown++;
+      var cls = (r === nearIdx) ? ' class="near"' : '';
+      html.push('<tr data-d="'+row.daily+'"'+cls+'>'+
+        '<td>'+fmt(row.daily)+'</td>'+
+        '<td>'+(row.income?fmt(row.income):"-")+'</td>'+
+        '<td>'+(row.local?fmt(row.local):"-")+'</td>'+
+        '<td>'+fmt(row.emp)+'</td>'+
+        '<td>'+fmt(row.under8)+'</td>'+
+        '<td>'+fmt(row.pension)+'</td>'+
+        '<td>'+fmt(row.health)+'</td>'+
+        '<td>'+fmt(row.ltc)+'</td>'+
+        '<td>'+fmt(row.over8)+'</td>'+
+      '</tr>');
+    }
+    $("tbody").innerHTML = html.join("");
+    $("noResult").hidden = shown > 0;
+
+    // 표 안쪽 스크롤만 맞춘다: 검색 중이면 맨 위, 아니면 현재 금액 근처 행이 보이게
+    var wrap = $("tblwrap");
+    if(qDigits || shown === 0){
+      wrap.scrollTop = 0;
+    } else {
+      var nearEl = $("tbody").querySelector("tr.near");
+      if(nearEl){
+        var center = nearEl.offsetTop - wrap.clientHeight/2;
+        if(nearEl.offsetTop > wrap.scrollTop + wrap.clientHeight - 40 || nearEl.offsetTop < wrap.scrollTop){
+          wrap.scrollTop = Math.max(0, center);
+        }
+      }
+    }
+  }
+
+  qEl.addEventListener("input", function(){
+    state.query = qEl.value.trim();
+    renderTable();
+  });
+  $("qClear").addEventListener("click", function(){
+    qEl.value = ""; state.query = ""; renderTable(); qEl.focus();
+  });
+  $("tbody").addEventListener("click", function(e){
+    var tr = e.target.closest("tr"); if(!tr) return;
+    setDaily(parseInt(tr.dataset.d,10), false);
+    $("inputCard").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  // ---- 렌더 ----
+  function render(){
+    var d = state.daily;
+    var c = calc(d);
+    var isOver8 = state.mode === "o8";
+    var deduction = isOver8 ? c.over8 : c.under8;
+    var net = d - deduction;
+
+    // 빠른 금액 버튼 상태
+    Array.prototype.forEach.call($("quick").children, function(b){
+      b.classList.toggle("on", parseInt(b.dataset.v,10) === d);
+    });
+    // 구분 토글 상태
+    Array.prototype.forEach.call($("mode").children, function(b){
+      var on = b.dataset.mode === state.mode;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+
+    // 안내 문구
+    $("modeHint").innerHTML = isOver8
+      ? "<b>8일 이상</b> — 8일 미만 공제(원천세·지방소득세·고용보험)에 <b>국민연금·건강보험·장기요양보험</b>을 더합니다. 월 8일 이상 근무(월 220만원 이하 현장 기준)에 적용합니다."
+      : "<b>8일 미만</b> — 원천세·지방소득세·고용보험만 공제합니다. 국민연금·건강보험·장기요양보험은 8일 이상일 때 추가됩니다.";
+
+    var warn = $("daysWarn");
+    if(isOver8 && state.days < 8){
+      warn.textContent = "근무일수가 " + state.days + "일(8일 미만)이에요. 이 경우에는 ‘8일 미만’ 구분으로 보는 것이 실제 공제에 가깝습니다.";
+      warn.classList.add("show");
+    } else if(!isOver8 && state.days >= 8){
+      warn.textContent = "근무일수가 " + state.days + "일(8일 이상)이에요. 국민연금·건강보험까지 포함한 ‘8일 이상’ 구분도 확인해 보세요.";
+      warn.classList.add("show");
+    } else {
+      warn.classList.remove("show");
+    }
+
+    // 결과 카드
+    var tag = $("modeTag");
+    tag.textContent = isOver8 ? "8일 이상 기준" : "8일 미만 기준";
+    tag.classList.toggle("o8", isOver8);
+    $("resSub").textContent = "일당 " + won(d);
+
+    $("netPay").textContent = won(net);
+    $("netFormula").textContent = won(d) + " − " + won(deduction);
+
+    $("vIncome").textContent = won(c.income);
+    $("vLocal").textContent = won(c.local);
+    $("vEmp").textContent = won(c.emp);
+
+    // 8일 이상 항목: 미만일 때는 흐리게 + 8일 이상 시 금액 표시
+    [["liPension","vPension",c.pension],["liHealth","vHealth",c.health],["liLtc","vLtc",c.ltc]].forEach(function(x){
+      var li = $(x[0]), b = $(x[1]);
+      li.classList.toggle("off", !isOver8);
+      b.textContent = isOver8 ? won(x[2]) : ("8일 이상 시 " + won(x[2]));
+    });
+
+    $("vTotal").textContent = won(deduction);
+    $("vNet").textContent = won(net);
+
+    // 월 누적
+    var gross = d * state.days;
+    var monthDeduct = deduction * state.days;
+    var monthNet = gross - monthDeduct;
+    $("mDays").textContent = "근무 " + state.days + "일 기준";
+    $("mGross").textContent = won(gross);
+    $("mDeduct").textContent = won(monthDeduct);
+    $("mNet").textContent = won(monthNet);
+    $("monthHint").textContent = isOver8
+      ? "월 누적은 8일 이상 기준 하루 공제액을 " + state.days + "일만큼 곱한 참고값입니다. 실제 4대보험은 월 합산·공단 고지 기준에 따라 달라질 수 있고, 월 급여가 220만원을 넘으면 8일 이상 적용 기준에 해당하지 않을 수 있습니다."
+      : "월 누적은 8일 미만 기준 하루 공제액을 " + state.days + "일만큼 곱한 참고값입니다. 실제 4대보험은 월 합산·공단 고지 기준에 따라 달라질 수 있습니다.";
+
+    // 맨 아래 고정 바
+    $("stickyLabel").textContent = "하루 실수령액 · " + (isOver8 ? "8일 이상" : "8일 미만");
+    $("stickyNet").textContent = won(net);
+
+    renderTable();
+  }
+
+  // 초기 표시
+  dailyEl.value = fmt(state.daily);
+  daysEl.value = state.days;
+  render();
+})();
+</script>
+</body>
+</html>
