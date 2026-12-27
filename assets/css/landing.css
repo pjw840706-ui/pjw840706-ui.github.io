@@ -195,6 +195,17 @@
   color: #e3f5ff;
 }
 
+.hero-calc {
+  gap: 8px;
+  border-color: rgba(253, 186, 116, 0.65);
+  background: rgba(249, 115, 22, 0.18);
+  color: #fff3e6;
+}
+
+.hero-calc:hover {
+  background: rgba(249, 115, 22, 0.3);
+}
+
 .hero-note {
   margin: 14px 0 0;
   font-size: 0.82rem;
@@ -441,6 +452,10 @@
 .service-partner:hover {
   text-decoration: none;
   filter: brightness(0.97);
+}
+
+.service-calc {
+  gap: 6px;
 }
 
 .service-call {
