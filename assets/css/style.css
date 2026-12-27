@@ -683,6 +683,11 @@ main {
   font-weight: 600;
 }
 
+.site-footer a[href^="tel:"] {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
 .footer-note .meta-sep {
   margin-inline: 4px;
 }

@@ -293,6 +293,7 @@
 
 .trust-desc a {
   font-weight: 800;
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 
